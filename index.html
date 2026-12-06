@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-title" content="Mekmek">
 <meta name="theme-color" content="#05040b">
 <title>Mekmek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Audiowide&family=Bangers&family=Black+Ops+One&family=Bungee+Shade&family=Chakra+Petch:wght@700&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@1,700&family=Creepster&family=Major+Mono+Display&family=Metal+Mania&family=Monoton&family=Nosifer&family=Orbitron:wght@800;900&family=Philosopher:wght@700&family=Playfair+Display:ital,wght@1,800&family=Press+Start+2P&family=Righteous&family=Rubik+Glitch&family=Silkscreen:wght@700&family=Space+Grotesk:wght@700&family=Syne:wght@800&family=Uncial+Antiqua&family=UnifrakturMaguntia&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#05040b;
@@ -1183,6 +1186,48 @@ html,body{
   -webkit-background-clip:text;color:transparent;
   animation:shimmer .8s linear infinite, glitchSkew 1.8s infinite;
 }
+
+/* 25 New RTX-Theme Rarities — Custom Paired Fonts, Shaders & Animations */
+@keyframes rgbSplit{
+  0%,88%,100%{text-shadow:-2px 0 #ff0055, 2px 0 #00f5d4, 0 0 18px rgba(0,245,212,.75);}
+  92%{text-shadow:-6px -1px #ff0055, 6px 1px #00f5d4, 0 0 26px #ffffff; transform:skewX(-8deg);}
+  96%{text-shadow:5px 1px #ff0055, -5px -1px #00f5d4, 0 0 22px #ff0055; transform:skewX(6deg);}
+}
+@keyframes hellPulse{
+  0%,100%{filter:drop-shadow(0 0 12px rgba(255,59,0,.85)) brightness(1);}
+  50%{filter:drop-shadow(0 0 24px rgba(255,170,0,1)) brightness(1.25);}
+}
+@keyframes voidBreathe{
+  0%,100%{letter-spacing:2px; filter:drop-shadow(0 0 14px rgba(124,58,237,.85));}
+  50%{letter-spacing:3.5px; filter:drop-shadow(0 0 26px rgba(192,132,252,1));}
+}
+
+.t-Hellfire{font-family:"Metal Mania",serif;background:linear-gradient(180deg,#fff3b0 0%,#ff9e00 45%,#ff2a00 100%);-webkit-background-clip:text;color:transparent;animation:hellPulse 1.5s ease-in-out infinite;}
+.t-Static{font-family:"VT323",monospace;letter-spacing:2px;color:#e0fbfc;animation:rgbSplit 1.4s infinite;}
+.t-HollowVoid{font-family:"Cormorant Garamond",serif;font-style:italic;color:#ddd6fe;text-shadow:0 0 16px #7c3aed, 0 0 32px #1e1b4b;animation:voidBreathe 3s ease-in-out infinite;}
+.t-BloodMoon{font-family:"Cinzel Decorative",serif;background:linear-gradient(180deg,#fecaca 0%,#dc2626 55%,#7f1d1d 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(220,38,38,.9));}
+.t-Corrupted{font-family:"Rubik Glitch",cursive;color:#4ade80;animation:rgbSplit 1.1s infinite;}
+.t-Brimstone{font-family:"Creepster",cursive;letter-spacing:1.5px;background:linear-gradient(180deg,#fde047,#f97316,#b91c1c);-webkit-background-clip:text;color:transparent;animation:hellPulse 1.3s ease-in-out infinite;}
+.t-NullSpace{font-family:"Major Mono Display",monospace;color:#c4b5fd;text-shadow:0 0 14px #38bdf8, 0 0 28px #6d28d9;animation:voidBreathe 2.6s ease-in-out infinite;}
+.t-InfernoLord{font-family:"Nosifer",cursive;font-size:0.86em;background:linear-gradient(180deg,#fef08a,#ef4444,#7f1d1d);-webkit-background-clip:text;color:transparent;animation:hellPulse 1.2s ease-in-out infinite;}
+.t-MatrixZero{font-family:"Press Start 2P",monospace;font-size:0.74em;color:#34d399;text-shadow:0 0 14px #10b981, 0 0 28px #06b6d4;animation:glitchSkew 2s infinite;}
+.t-ObsidianRift{font-family:"UnifrakturMaguntia",serif;background:linear-gradient(90deg,#e0e7ff,#818cf8,#c084fc,#e0e7ff);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:shimmer 2.2s linear infinite;}
+.t-CyberPhantom{font-family:"Orbitron",sans-serif;background:linear-gradient(90deg,#22d3ee,#ffffff,#f43f5e,#22d3ee);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:shimmer 1.5s linear infinite;}
+.t-Tartarus{font-family:"Black Ops One",cursive;background:linear-gradient(180deg,#fb923c,#dc2626,#450a0a);-webkit-background-clip:text;color:transparent;animation:hellPulse 1.4s ease-in-out infinite;}
+.t-DarkMatter{font-family:"Syne",sans-serif;background:linear-gradient(90deg,#818cf8,#ec4899,#312e81,#818cf8);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:shimmer 1.8s linear infinite;}
+.t-DataBreach{font-family:"Silkscreen",monospace;font-size:0.82em;color:#fda4af;animation:rgbSplit 0.95s infinite;}
+.t-AshenSeraph{font-family:"Playfair Display",serif;font-style:italic;background:linear-gradient(90deg,#ffffff,#fef08a,#fb7185,#ffffff);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:shimmer 2s linear infinite;}
+.t-AbyssalVoid{font-family:"Uncial Antiqua",serif;color:#e9d5ff;text-shadow:0 0 18px #a855f7, 0 0 36px #312e81;animation:voidBreathe 2.8s ease-in-out infinite;}
+.t-NeonDrift{font-family:"Monoton",cursive;font-weight:400;background:linear-gradient(90deg,#f472b6,#38bdf8,#facc15,#f472b6);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:shimmer 1.6s linear infinite;}
+.t-Purgatory{font-family:"Abril Fatface",serif;background:linear-gradient(180deg,#fef08a,#ea580c,#7c2d12);-webkit-background-clip:text;color:transparent;animation:hellPulse 1.3s ease-in-out infinite;}
+.t-QuantumGlitch{font-family:"Audiowide",sans-serif;color:#a7f3d0;animation:rgbSplit 1.05s infinite;}
+.t-EclipseZero{font-family:"Philosopher",sans-serif;background:linear-gradient(90deg,#fde68a,#f59e0b,#6d28d9,#fde68a);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:shimmer 1.7s linear infinite;}
+.t-CrimsonChaos{font-family:"Bangers",cursive;letter-spacing:2.5px;background:linear-gradient(180deg,#ffffff,#ff8800,#ff0033);-webkit-background-clip:text;color:transparent;animation:hellPulse 1.1s ease-in-out infinite;}
+.t-Error404{font-family:"Chakra Petch",sans-serif;color:#ffffff;animation:rgbSplit 0.85s infinite;}
+.t-HollowGod{font-family:"Bungee Shade",cursive;color:#f8fafc;text-shadow:0 0 18px #7c3aed, 0 0 36px #e2e8f0;animation:voidBreathe 2.4s ease-in-out infinite;}
+.t-Hellgate{font-family:"Righteous",cursive;background:linear-gradient(90deg,#ffd700,#ff1e00,#7f1d1d,#ffd700);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:shimmer 1.2s linear infinite, hellPulse 1.2s ease-in-out infinite;}
+.t-RealityCrash{font-family:"Space Grotesk",sans-serif;background:linear-gradient(90deg,#00ffff,#ff00ff,#ffffff,#ff0055,#00ffff);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:shimmer .75s linear infinite, glitchSkew 1.2s infinite;}
+
 </style>
 </head>
 <body>
@@ -1427,6 +1472,287 @@ const RARITY_TIERS = [
   { min: 250,   name: "Uncommon",   pot: 2, c1: "#4ade80", c2: "#10b981", c3: "#bbf7d0", scene: "none",           dur: 0,    trackLabel: "", acts: [] },
   { min: 1,     name: "Common",     pot: 0, c1: "#9ca3af", c2: "#6b7280", c3: "#d1d5db", scene: "none",           dur: 0,    trackLabel: "", acts: [] },
 ];
+
+const EXTRA_25_RTX_TIERS = [
+  {
+    min: 500e33, name: "Reality Crash", pot: 10, c1: "#00ffff", c2: "#ff00ff", c3: "#ff0055",
+    scene: "rtx_shader", rtxTheme: "reality", rtxVariant: 4, audioStyle: "orchestral", dur: 60000,
+    trackLabel: "♪ Epic Orchestral · Kernel Panic Symphony (60s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · MEMORY CORRUPTION", quote: "THE SIMULATION BEGINS TO BLEED LIGHT..." },
+      { t: 0.25, badge: "ACT II · CHROMATIC FRACTURE", quote: "RGB DIMENSIONS TEAR WIDE OPEN" },
+      { t: 0.52, badge: "ACT III · NULL COLLAPSE", quote: "EVERY PIXEL OF EXISTENCE SHATTERS" },
+      { t: 0.76, badge: "SYSTEM HALT · REALITY CRASH", quote: "" }
+    ]
+  },
+  {
+    min: 50e33, name: "Hellgate", pot: 10, c1: "#ff1e00", c2: "#ffd700", c3: "#7f1d1d",
+    scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 4, audioStyle: "orchestral", dur: 58000,
+    trackLabel: "♪ Epic Orchestral · Gates of Perdition (58s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · THE SEAL BREAKS", quote: "CHAINS OF OBSIDIAN SNAP IN THE DEEP..." },
+      { t: 0.26, badge: "ACT II · MOLTEN CATHEDRAL", quote: "A SEA OF MAGMA RISES TO THE SKY" },
+      { t: 0.52, badge: "ACT III · INFERNAL PORTAL", quote: "THE HELLGATE OPENS WIDE BEFORE YOU" },
+      { t: 0.76, badge: "HELLGATE UNLEASHED", quote: "" }
+    ]
+  },
+  {
+    min: 5e33, name: "Hollow God", pot: 10, c1: "#e2e8f0", c2: "#7c3aed", c3: "#0f172a",
+    scene: "rtx_shader", rtxTheme: "void", rtxVariant: 4, audioStyle: "orchestral", dur: 55000,
+    trackLabel: "♪ Epic Orchestral · Requiem of Nothingness (55s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · SILENT SANCTUM", quote: "BEFORE LIGHT, THERE WAS ONLY THE HOLLOW..." },
+      { t: 0.26, badge: "ACT II · SHADOW MONOLITHS", quote: "PALE HALOS ORBIT AN EMPTY THRONE" },
+      { t: 0.52, badge: "ACT III · VOID APOTHEOSIS", quote: "STARS EXTINGUISH AT ITS WHISPER" },
+      { t: 0.76, badge: "HOLLOW GOD ASCENDS", quote: "" }
+    ]
+  },
+  {
+    min: 250e30, name: "Error 404", pot: 9, c1: "#ff0055", c2: "#00ff88", c3: "#ffffff",
+    scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 4, audioStyle: "lofi", dur: 52000,
+    trackLabel: "♪ Midnight Lofi · 404 Not Found Tape (52s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · SIGNAL LOST", quote: "SEARCHING FOR A REALITY THAT NEVER EXISTED..." },
+      { t: 0.26, badge: "ACT II · PHANTOM SECTORS", quote: "GHOST FRAMES DRIFT THROUGH STATIC RAIN" },
+      { t: 0.52, badge: "ACT III · OVERFLOW CASCADE", quote: "404 // PROBABILITY NOT FOUND" },
+      { t: 0.76, badge: "ERROR 404", quote: "" }
+    ]
+  },
+  {
+    min: 50e30, name: "Crimson Chaos", pot: 9, c1: "#ff0033", c2: "#ff8800", c3: "#ffffff",
+    scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 3, audioStyle: "orchestral", dur: 54000,
+    trackLabel: "♪ Epic Orchestral · Wrath of the Red Star (54s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · BLOOD HORIZON", quote: "THE SKY BURNS IN CRIMSON STATIC..." },
+      { t: 0.26, badge: "ACT II · CHAOS MAELSTROM", quote: "TORNADOES OF FLAME TEAR THE HEAVENS" },
+      { t: 0.52, badge: "ACT III · SCARLET CATACLYSM", quote: "ORDER DISSOLVES INTO PURE FURY" },
+      { t: 0.76, badge: "CRIMSON CHAOS", quote: "" }
+    ]
+  },
+  {
+    min: 1e30, name: "Eclipse Zero", pot: 9, c1: "#f59e0b", c2: "#6d28d9", c3: "#fef08a",
+    scene: "rtx_shader", rtxTheme: "void", rtxVariant: 3, audioStyle: "orchestral", dur: 52000,
+    trackLabel: "♪ Epic Orchestral · Corona of the Black Sun (52s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · SECOND CONTACT", quote: "THE GOLDEN SUN FADES BEHIND OBSIDIAN..." },
+      { t: 0.26, badge: "ACT II · DIAMOND RING", quote: "A CORONA OF VIOLET FIRE IGNITES" },
+      { t: 0.52, badge: "ACT III · TOTALITY", quote: "DAY AND NIGHT COLLAPSE TO ZERO" },
+      { t: 0.76, badge: "ECLIPSE ZERO", quote: "" }
+    ]
+  },
+  {
+    min: 100e27, name: "Quantum Glitch", pot: 9, c1: "#a855f7", c2: "#00ffcc", c3: "#f43f5e",
+    scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 3, audioStyle: "lofi", dur: 50000,
+    trackLabel: "♪ Dreamy Lofi · Superposition Beats (50s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · WAVEFUNCTION", quote: "EXISTING IN A MILLION STATES AT ONCE..." },
+      { t: 0.26, badge: "ACT II · PHASE SHIFT", quote: "NEON LATTICES SPLIT ACROSS DIMENSIONS" },
+      { t: 0.52, badge: "ACT III · DECOHERENCE", quote: "OBSERVING THE IMPOSSIBLE OUTCOME" },
+      { t: 0.76, badge: "QUANTUM GLITCH", quote: "" }
+    ]
+  },
+  {
+    min: 10e27, name: "Purgatory", pot: 9, c1: "#ea580c", c2: "#fde047", c3: "#7c2d12",
+    scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 2, audioStyle: "orchestral", dur: 50000,
+    trackLabel: "♪ Epic Orchestral · Bells of Purgatory (50s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · ASHEN WASTES", quote: "BETWEEN HEAVEN'S LIGHT AND HELL'S FIRE..." },
+      { t: 0.26, badge: "ACT II · FURNACE OF SOULS", quote: "GOLDEN EMBERS ASCEND THROUGH SMOKE" },
+      { t: 0.52, badge: "ACT III · TRIAL BY FIRE", quote: "ONLY THE PUREST ODDS SURVIVE" },
+      { t: 0.76, badge: "PURGATORY", quote: "" }
+    ]
+  },
+  {
+    min: 50e24, name: "Neon Drift", pot: 8, c1: "#f472b6", c2: "#38bdf8", c3: "#facc15",
+    scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 2, audioStyle: "lofi", dur: 45000,
+    trackLabel: "♪ Synth Lofi · Rainy Cyber Highway (45s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · MIDNIGHT RAIN", quote: "NEON REFLECTIONS ON WET CHROME..." },
+      { t: 0.26, badge: "ACT II · HORIZON GRID", quote: "DRIFTING THROUGH INFINITE SCANLINES" },
+      { t: 0.52, badge: "ACT III · HYPERDRIVE GLOW", quote: "ELECTRIC DREAMS AT LIGHTSPEED" },
+      { t: 0.76, badge: "NEON DRIFT", quote: "" }
+    ]
+  },
+  {
+    min: 1e24, name: "Abyssal Void", pot: 8, c1: "#312e81", c2: "#a855f7", c3: "#38bdf8",
+    scene: "rtx_shader", rtxTheme: "void", rtxVariant: 2, audioStyle: "orchestral", dur: 48000,
+    trackLabel: "♪ Epic Orchestral · Chasm of the Ancients (48s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · THE BOTTOMLESS DEEP", quote: "WHERE EVEN SHADOWS LOSE THEIR SHAPE..." },
+      { t: 0.26, badge: "ACT II · TENDRILS OF NIGHT", quote: "VIOLET CURRENTS SWALLOW THE STARS" },
+      { t: 0.52, badge: "ACT III · ABYSSAL SINGULARITY", quote: "THE VOID GAZES BACK AT YOU" },
+      { t: 0.76, badge: "ABYSSAL VOID", quote: "" }
+    ]
+  },
+  {
+    min: 100e21, name: "Ashen Seraph", pot: 8, c1: "#fb7185", c2: "#fef08a", c3: "#9f1239",
+    scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 1, audioStyle: "orchestral", dur: 48000,
+    trackLabel: "♪ Epic Orchestral · Fallen Choir Elegy (48s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · BURNING FEATHERS", quote: "EMBERS FALL LIKE SNOW FROM A SCARLET SKY..." },
+      { t: 0.26, badge: "ACT II · CINDER WINGS", quote: "SIX WINGS OF ASH AND MOLTEN GOLD" },
+      { t: 0.52, badge: "ACT III · FALLEN GRACE", quote: "BEAUTY BORN FROM THE INFERNO" },
+      { t: 0.76, badge: "ASHEN SERAPH", quote: "" }
+    ]
+  },
+  {
+    min: 10e21, name: "Data Breach", pot: 8, c1: "#f43f5e", c2: "#22d3ee", c3: "#ffffff",
+    scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 1, audioStyle: "lofi", dur: 46000,
+    trackLabel: "♪ Chill Lofi · Encrypted Rain (46s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · FIREWALL CRACK", quote: "UNAUTHORIZED ACCESS TO DESTINY..." },
+      { t: 0.26, badge: "ACT II · PACKET STORM", quote: "CRIMSON AND CYAN STREAMS OVERLOAD" },
+      { t: 0.52, badge: "ACT III · ROOT OVERRIDE", quote: "REWRITING THE PROBABILITY MATRIX" },
+      { t: 0.76, badge: "DATA BREACH", quote: "" }
+    ]
+  },
+  {
+    min: 100e18, name: "Dark Matter", pot: 7, c1: "#4f46e5", c2: "#ec4899", c3: "#818cf8",
+    scene: "rtx_shader", rtxTheme: "void", rtxVariant: 1, audioStyle: "lofi", dur: 44000,
+    trackLabel: "♪ Space Lofi · Invisible Gravity (44s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · UNSEEN MASS", quote: "HOLDING GALAXIES TOGETHER IN SILENCE..." },
+      { t: 0.26, badge: "ACT II · GRAVITY WELL", quote: "INDIGO LIGHT BENDS AROUND THE INVISIBLE" },
+      { t: 0.52, badge: "ACT III · DARK HALO", quote: "THE HIDDEN FABRIC OF THE COSMOS" },
+      { t: 0.76, badge: "DARK MATTER", quote: "" }
+    ]
+  },
+  {
+    min: 10e18, name: "Tartarus", pot: 7, c1: "#991b1b", c2: "#fb923c", c3: "#fef08a",
+    scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 0, audioStyle: "orchestral", dur: 45000,
+    trackLabel: "♪ Epic Orchestral · Chains of Tartarus (45s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · THE IRON PIT", quote: "DEEPER THAN HADES, FORGOTTEN BY TIME..." },
+      { t: 0.26, badge: "ACT II · TITAN'S FORGE", quote: "SCORCHING CHAINS GLOW WHITE-HOT" },
+      { t: 0.52, badge: "ACT III · ERUPTION", quote: "THE PRISON OF GODS SHATTERS" },
+      { t: 0.76, badge: "TARTARUS", quote: "" }
+    ]
+  },
+  {
+    min: 100e15, name: "Cyber Phantom", pot: 7, c1: "#06b6d4", c2: "#f43f5e", c3: "#a855f7",
+    scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 0, audioStyle: "lofi", dur: 42000,
+    trackLabel: "♪ Cyber Lofi · Ghost in the Neon (42s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · HOLOGRAM ECHO", quote: "A SILHOUETTE FLICKERS IN THE WIRE..." },
+      { t: 0.26, badge: "ACT II · CHROMATIC PULSE", quote: "LASER SCANLINES TRACE THE PHANTOM" },
+      { t: 0.52, badge: "ACT III · DIGITAL ASCENSION", quote: "PURE CONSCIOUSNESS IN LIGHT" },
+      { t: 0.76, badge: "CYBER PHANTOM", quote: "" }
+    ]
+  },
+  {
+    min: 10e15, name: "Obsidian Rift", pot: 6, c1: "#6366f1", c2: "#c084fc", c3: "#e0e7ff",
+    scene: "rtx_shader", rtxTheme: "void", rtxVariant: 0, audioStyle: "orchestral", dur: 44000,
+    trackLabel: "♪ Epic Orchestral · Shattered Glass Void (44s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · HAIRLINE CRACK", quote: "A FRACTURE APPEARS IN THE NIGHT SKY..." },
+      { t: 0.26, badge: "ACT II · OBSIDIAN SHARDS", quote: "MIRRORED VOID CRYSTALS ORBIT THE RIFT" },
+      { t: 0.52, badge: "ACT III · DIMENSIONAL TEAR", quote: "VIOLET LIGHT POURS FROM BEYOND" },
+      { t: 0.76, badge: "OBSIDIAN RIFT", quote: "" }
+    ]
+  },
+  {
+    min: 100e12, name: "Matrix Zero", pot: 6, c1: "#10b981", c2: "#06b6d4", c3: "#bbf7d0",
+    scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 2, audioStyle: "lofi", dur: 40000,
+    trackLabel: "♪ Retro Lofi · Emerald Code Rain (40s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · SOURCE STREAM", quote: "CASCADING GLYPHS ILLUMINATE THE DARK..." },
+      { t: 0.26, badge: "ACT II · ZERO-DAY CORE", quote: "EMERALD LIGHT REFRACTS THROUGH CODE" },
+      { t: 0.52, badge: "ACT III · AWAKENING", quote: "YOU SEE BEYOND THE SIMULATION" },
+      { t: 0.76, badge: "MATRIX ZERO", quote: "" }
+    ]
+  },
+  {
+    min: 10e12, name: "Inferno Lord", pot: 6, c1: "#ef4444", c2: "#facc15", c3: "#ff5500",
+    scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 2, audioStyle: "orchestral", dur: 42000,
+    trackLabel: "♪ Epic Orchestral · Crown of Cinders (42s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · SCORCHED EARTH", quote: "THE GROUND CRACKS WITH LIQUID GOLD..." },
+      { t: 0.26, badge: "ACT II · FLAME SOVEREIGN", quote: "PILLARS OF HELLFIRE BOW IN TRIBUTE" },
+      { t: 0.52, badge: "ACT III · SOLAR INFERNO", quote: "UNQUENCHABLE RADIANT WRATH" },
+      { t: 0.76, badge: "INFERNO LORD", quote: "" }
+    ]
+  },
+  {
+    min: 250e9, name: "Null Space", pot: 6, c1: "#a78bfa", c2: "#38bdf8", c3: "#ffffff",
+    scene: "rtx_shader", rtxTheme: "void", rtxVariant: 1, audioStyle: "lofi", dur: 38000,
+    trackLabel: "♪ Ambient Lofi · Zero-G Drift (38s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · WEIGHTLESSNESS", quote: "SOUND AND TIME FADE TO A SOFT HUM..." },
+      { t: 0.26, badge: "ACT II · EMPTY HORIZON", quote: "PALE VIOLET RINGS FLOAT IN STILLNESS" },
+      { t: 0.52, badge: "ACT III · PURE NULL", quote: "SERENITY AT THE EDGE OF NOTHING" },
+      { t: 0.76, badge: "NULL SPACE", quote: "" }
+    ]
+  },
+  {
+    min: 50e9, name: "Brimstone", pot: 5, c1: "#f97316", c2: "#b91c1c", c3: "#fde047",
+    scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 1, audioStyle: "orchestral", dur: 40000,
+    trackLabel: "♪ Epic Orchestral · Sulfur & Thunder (40s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · VOLCANIC RUMBLE", quote: "SULFUR CLOUDS IGNITE WITH LIGHTNING..." },
+      { t: 0.26, badge: "ACT II · MAGMA FISSURE", quote: "BLAZING METEORS RAIN FROM ABOVE" },
+      { t: 0.52, badge: "ACT III · BRIMSTONE STORM", quote: "FORGED IN RELENTLESS FIRE" },
+      { t: 0.76, badge: "BRIMSTONE", quote: "" }
+    ]
+  },
+  {
+    min: 5e9, name: "Corrupted", pot: 5, c1: "#22c55e", c2: "#ef4444", c3: "#ffffff",
+    scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 1, audioStyle: "lofi", dur: 36000,
+    trackLabel: "♪ Glitch Lofi · Broken Cassette (36s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · TAPE WARP", quote: "THE SIGNAL BENDS AND FRACTURES..." },
+      { t: 0.26, badge: "ACT II · ARTIFACT BLOOM", quote: "TOXIC GREEN AND CRIMSON PIXELS COLLIDE" },
+      { t: 0.52, badge: "ACT III · DATA COLLAPSE", quote: "CORRUPTION TURNED INTO ART" },
+      { t: 0.76, badge: "CORRUPTED", quote: "" }
+    ]
+  },
+  {
+    min: 250e6, name: "Blood Moon", pot: 5, c1: "#dc2626", c2: "#7f1d1d", c3: "#fecaca",
+    scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 3, audioStyle: "orchestral", dur: 38000,
+    trackLabel: "♪ Epic Orchestral · Crimson Nocturne (38s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · LUNAR RISE", quote: "A SCARLET ORB ASCENDS OVER DARK WATERS..." },
+      { t: 0.26, badge: "ACT II · CRIMSON TIDE", quote: "REFLECTIONS OF RUBY LIGHT RIPPLE WIDE" },
+      { t: 0.52, badge: "ACT III · BLOOD ECLIPSE", quote: "THE NIGHT BELONGS TO THE RED MOON" },
+      { t: 0.76, badge: "BLOOD MOON", quote: "" }
+    ]
+  },
+  {
+    min: 35e6, name: "Hollow Void", pot: 5, c1: "#7c3aed", c2: "#1e1b4b", c3: "#ddd6fe",
+    scene: "rtx_shader", rtxTheme: "void", rtxVariant: 0, audioStyle: "lofi", dur: 36000,
+    trackLabel: "♪ Melancholic Lofi · Hollow Echoes (36s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · FADING LIGHT", quote: "GENTLE RAIN FALLS INTO AN ENDLESS ABYSS..." },
+      { t: 0.26, badge: "ACT II · VIOLET MIST", quote: "SOFT HALOS DRIFT THROUGH QUIET DARKNESS" },
+      { t: 0.52, badge: "ACT III · HOLLOW BLOOM", quote: "PEACE INSIDE THE EMPTY COSMOS" },
+      { t: 0.76, badge: "HOLLOW VOID", quote: "" }
+    ]
+  },
+  {
+    min: 3e6, name: "Static", pot: 5, c1: "#00f5d4", c2: "#ff006e", c3: "#ffffff",
+    scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 0, audioStyle: "lofi", dur: 34000,
+    trackLabel: "♪ Late-Night Lofi · CRT Snowfall (34s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · DEAD CHANNEL", quote: "WHITE NOISE HUMS AT 3:00 AM..." },
+      { t: 0.26, badge: "ACT II · RGB PHOSPHOR", quote: "CYAN AND MAGENTA WAVES INTERSECT" },
+      { t: 0.52, badge: "ACT III · FREQUENCY LOCK", quote: "CLARITY EMERGES FROM THE STATIC" },
+      { t: 0.76, badge: "STATIC", quote: "" }
+    ]
+  },
+  {
+    min: 500e3, name: "Hellfire", pot: 5, c1: "#ff3b00", c2: "#ffaa00", c3: "#fff3b0",
+    scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 0, audioStyle: "orchestral", dur: 32000,
+    trackLabel: "♪ Epic Orchestral · Ember Awakening (32s RTX)",
+    acts: [
+      { t: 0.00, badge: "ACT I · FIRST SPARK", quote: "ASHES IGNITE IN THE SHADOWS..." },
+      { t: 0.26, badge: "ACT II · BLAZING VORTEX", quote: "RINGS OF MOLTEN FIRE SPIRAL UPWARD" },
+      { t: 0.52, badge: "ACT III · INFERNAL FLARE", quote: "THE FLAME CONSUMES ALL DOUBT" },
+      { t: 0.76, badge: "HELLFIRE", quote: "" }
+    ]
+  }
+];
+
+RARITY_TIERS.push(...EXTRA_25_RTX_TIERS);
+RARITY_TIERS.sort((a, b) => b.min - a.min);
 
 const POTION_THEMES = {
   2:  { label: "Emerald Luck Potion",  c1: "#4ade80", c2: "#059669", glow: "rgba(74,222,128,.55)" },
@@ -2029,6 +2355,161 @@ function playRarityAudio(info, durationMs){
     const ctx = ensureAudio();
     stopCurrentAudio();
     const now = ctx.currentTime;
+
+    // 0. NEW 25 RTX RARITIES: DEDICATED LOFI OR EPIC ORCHESTRAL SCORES (32s - 60s)
+    if(info.audioStyle === "lofi"){
+      // Warm vinyl crackle bed
+      const crackle = ctx.createBufferSource();
+      crackle.buffer = noiseBuffer;
+      crackle.loop = true;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass"; bp.frequency.value = 3400; bp.Q.value = 1.6;
+      const cg = ctx.createGain(); cg.gain.value = 0.014;
+      crackle.connect(bp); bp.connect(cg); cg.connect(masterBus);
+      crackle.start(now);
+      trackNode(crackle, bp, cg);
+
+      const seed = (info.name.charCodeAt(0) + info.name.length * 7) % 5;
+      const progressions = [
+        // Jazzy Am9 -> Fmaj7 -> Dm9 -> E7b9
+        [[57,60,64,67,71], [53,57,60,64,69], [50,53,57,60,64], [52,56,59,62,65]],
+        // Dreamy Em9 -> Cmaj7 -> Am9 -> B7#5
+        [[52,55,59,62,66], [48,52,55,59,64], [45,48,52,55,59], [47,51,55,57,62]],
+        // Chill Dm9 -> Bbmaj7 -> Gm9 -> A7alt
+        [[50,53,57,60,64], [46,50,53,57,62], [43,46,50,53,57], [45,49,52,55,58]],
+        // Nostalgic F#m9 -> Dmaj7 -> Bm9 -> C#7
+        [[54,57,61,64,68], [50,54,57,61,66], [47,50,54,57,61], [49,53,56,59,62]],
+        // Midnight Cm9 -> Abmaj7 -> Fm9 -> G7
+        [[48,51,55,58,62], [44,48,51,55,60], [41,44,48,51,55], [43,47,50,53,56]]
+      ];
+      const chords = progressions[seed];
+      const stepMs = 340 + (seed * 22);
+      const totalSteps = Math.max(16, Math.floor(durationMs / stepMs));
+      let step = 0;
+
+      const lofiTick = () => {
+        if(!state.sfx_enabled) return;
+        const t = ctx.currentTime;
+        const prog = Math.min(1, step / totalSteps);
+        const chord = chords[Math.floor(step / 8) % chords.length];
+        const beat = step % 8;
+        const wow = (Math.sin(step * 0.4) * 0.004); // gentle tape wow/flutter
+
+        // Lush dusty Rhodes chords on beat 0 and syncopated beat 5
+        if(beat === 0 || beat === 5){
+          chord.forEach((m, idx) => {
+            instRhodes(ctx, mtof(m) * (1 + wow), t + idx * 0.025, 2.2, 0.055);
+          });
+          // Deep warm lofi sub-bass
+          instSubBoom(ctx, t, mtof(chord[0] - 12), mtof(chord[0] - 12) * 0.99, 1.5, 0.14);
+        }
+
+        // Boom-bap mellow drums kick in from Act II onward
+        if(prog >= 0.22){
+          if(beat === 0 || beat === 3) instDrum(ctx, "kick", t, 0.13);
+          if(beat === 2 || beat === 6) instDrum(ctx, "snare", t + 0.015, 0.085); // swung snare
+          if(beat % 2 === 1) instDrum(ctx, "hat", t, 0.06);
+        }
+
+        // Dreamy lofi melody notes (clean guitar / crystal bell)
+        if(beat === 0 || beat === 2 || beat === 4 || beat === 7){
+          const note = chord[(step + seed) % chord.length] + 12;
+          if(prog < 0.55) instCleanGuitar(ctx, mtof(note) * (1 + wow), t, 1.4, 0.07);
+          else instCrystalBell(ctx, mtof(note) * (1 + wow), t, 1.6, 0.065);
+        }
+
+        // Warm string swell in final act
+        if(prog >= 0.72 && beat === 0){
+          instStrings(ctx, mtof(chord[2]), t, 3.0, 0.055);
+          instStrings(ctx, mtof(chord[4]), t, 3.0, 0.048);
+        }
+        step++;
+      };
+      lofiTick();
+      musicInterval = setInterval(lofiTick, stepMs);
+      return;
+    }
+
+    if(info.audioStyle === "orchestral"){
+      const seed = (info.name.charCodeAt(0) + info.name.length * 5) % 4;
+      const keys = [
+        // D minor epic (Hans Zimmer style: Dm -> Bb -> F -> C)
+        { roots: [38, 34, 41, 36], scale: [62, 64, 65, 69, 70, 74, 76, 77] },
+        // C minor dark (Cm -> Ab -> Eb -> G)
+        { roots: [36, 32, 39, 31], scale: [60, 62, 63, 67, 68, 72, 74, 75] },
+        // E minor hellish (Em -> C -> G -> B)
+        { roots: [40, 36, 43, 35], scale: [64, 66, 67, 71, 72, 76, 78, 79] },
+        // A minor grand (Am -> F -> C -> E)
+        { roots: [45, 41, 36, 40], scale: [69, 71, 72, 76, 77, 81, 83, 84] }
+      ];
+      const orch = keys[seed];
+      const stepMs = 260;
+      const totalSteps = Math.max(16, Math.floor(durationMs / stepMs));
+      let step = 0;
+
+      const orchTick = () => {
+        if(!state.sfx_enabled) return;
+        const t = ctx.currentTime;
+        const prog = Math.min(1, step / totalSteps);
+        const bar = Math.floor(step / 8) % orch.roots.length;
+        const root = orch.roots[bar];
+        const beat = step % 8;
+
+        // ACT I (0-25%): Haunting strings + piano/harp motif + deep war drum pulse
+        if(prog < 0.25){
+          if(beat === 0){
+            instStrings(ctx, mtof(root + 12), t, 2.4, 0.06);
+            instStrings(ctx, mtof(root + 19), t, 2.4, 0.05);
+            instSubBoom(ctx, t, 88, 36, 1.2, 0.18);
+          }
+          if(beat % 2 === 0){
+            const n = orch.scale[(step + bar) % orch.scale.length];
+            instHarp(ctx, mtof(n), t, 1.3, 0.075);
+          }
+        }
+        // ACT II (25-52%): Driving staccato string ostinato + French horn swells + timpani
+        else if(prog < 0.52){
+          const ost = orch.scale[(beat + bar * 2) % 5];
+          instPiano(ctx, mtof(ost - 12), t, 0.45, 0.085);
+          if(beat === 0 || beat === 4){
+            instBrass(ctx, mtof(root + 12), t, 1.3, 0.075);
+            instBrass(ctx, mtof(root + 19), t, 1.3, 0.06);
+            instSubBoom(ctx, t, 110, 38, 0.85, 0.22);
+          }
+          if(beat === 6) instDrum(ctx, "snare", t, 0.14);
+        }
+        // ACT III (52-76%): Thunderous war drums + Pipe Organ + Full Brass & Choir
+        else if(prog < 0.76){
+          if(beat === 0 || beat === 3 || beat === 6) instSubBoom(ctx, t, 125, 36, 0.7, 0.25);
+          if(beat === 2 || beat === 6) instDrum(ctx, "snare", t, 0.16);
+          if(beat === 0){
+            instDrum(ctx, "crash", t, 0.16);
+            instOrgan(ctx, mtof(root + 12), t, 2.2, 0.065);
+            instStrings(ctx, mtof(root + 24), t, 2.2, 0.065);
+          }
+          const mel = orch.scale[(step * 2 + bar) % orch.scale.length];
+          instBrass(ctx, mtof(mel), t, 0.75, 0.078);
+        }
+        // ACT IV (76-100%): Massive Symphonic Climax — Choir + Brass Fanfare + Bells + Timpani
+        else{
+          if(beat === 0 || beat === 4){
+            instSubBoom(ctx, t, 135, 32, 1.1, 0.27);
+            instDrum(ctx, "crash", t, 0.18);
+            [root + 12, root + 19, root + 24].forEach(m => {
+              instBrass(ctx, mtof(m), t, 1.6, 0.072);
+              instStrings(ctx, mtof(m + 12), t, 2.2, 0.058);
+            });
+          }
+          const apex = orch.scale[(beat + 3) % orch.scale.length] + (beat >= 4 ? 12 : 0);
+          instCrystalBell(ctx, mtof(apex), t, 1.6, 0.07);
+          instHarp(ctx, mtof(apex - 12), t, 1.2, 0.075);
+        }
+        step++;
+      };
+      orchTick();
+      musicInterval = setInterval(orchTick, stepMs);
+      return;
+    }
 
     // 1. UNDER 1 MILLION: CUSTOM UNIQUE INSTRUMENTS FOR EVERY SINGLE RARITY
     if(info.min < 1e6){
@@ -2667,7 +3148,9 @@ function renderVaultList(){
     const oddsEl = document.createElement("div");
     oddsEl.className = "gallery-odds";
     const durSec = Math.round(tier.dur / 1000);
-    const tag = tier.min >= 1e12 ? `${durSec}s 4-ACT MOVIE` : (tier.min >= 1e6 ? `${durSec}s CINEMA` : "CUSTOM INSTRUMENT");
+    const tag = tier.scene === "rtx_shader"
+      ? `${durSec}s RTX · ${tier.audioStyle.toUpperCase()}`
+      : (tier.min >= 1e12 ? `${durSec}s 4-ACT DT` : (tier.min >= 1e6 ? `${durSec}s CINEMA` : "CUSTOM SFX"));
     oddsEl.textContent = saved
       ? `Best: 1 in ${fmt(saved.n)} · ${tag}`
       : `1 in ${fmt(tier.min)}+ · ${tag}`;
@@ -2920,6 +3403,299 @@ function updateAndDrawParticles(ctx, w, h, c1, c2, t, mode = "drift"){
 /* =========================================================
    SCENE RENDERER WITH CAMERA CHOREOGRAPHY & DISTINCT ACTS
    ========================================================= */
+/* =========================================================
+   RTX SHADER-INSPIRED VOLUMETRIC CANVAS ENGINE
+   Ray-traced Fresnel spheres, mirror horizon reflections,
+   hellfire magma veins, RGB chromatic glitch slices,
+   and light-devouring void lensing across 4 distinct acts!
+   ========================================================= */
+function drawFresnelOrb(ctx, x, y, r, cCore, cRim, cGlow, lightAngle){
+  ctx.save();
+  drawGlowOrb(ctx, x, y, r * 2.2, cRim, cGlow, 0.55);
+  ctx.globalCompositeOperation = "source-over";
+  const lx = x + Math.cos(lightAngle) * r * 0.42;
+  const ly = y + Math.sin(lightAngle) * r * 0.42;
+  const grad = ctx.createRadialGradient(lx, ly, r * 0.08, x, y, r);
+  grad.addColorStop(0, "#ffffff");
+  grad.addColorStop(0.28, cCore);
+  grad.addColorStop(0.78, "#05030a");
+  grad.addColorStop(0.95, cRim);
+  grad.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalCompositeOperation = "lighter";
+  ctx.strokeStyle = cRim;
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.arc(x, y, r * 1.01, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawRtxMirrorFloor(ctx, w, h, c1, c2, t){
+  const horizon = h * 0.18;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  const fg = ctx.createLinearGradient(0, horizon, 0, h * 0.55);
+  fg.addColorStop(0, c1);
+  fg.addColorStop(0.35, c2);
+  fg.addColorStop(1, "transparent");
+  ctx.globalAlpha = 0.24;
+  ctx.fillStyle = fg;
+  ctx.fillRect(-w, horizon, w * 2, h * 0.42);
+
+  // Ray-traced perspective grid lines receding to horizon
+  ctx.globalAlpha = 0.32;
+  ctx.strokeStyle = c1;
+  ctx.lineWidth = 1.2;
+  for(let i = -8; i <= 8; i++){
+    ctx.beginPath();
+    ctx.moveTo(i * 22, horizon);
+    ctx.lineTo(i * 150, h * 0.62);
+    ctx.stroke();
+  }
+  for(let row = 0; row < 8; row++){
+    const p = ((row / 8 + (t * 0.35) % 1) % 1);
+    const y = horizon + Math.pow(p, 2.2) * (h * 0.42);
+    ctx.globalAlpha = p * 0.45;
+    ctx.beginPath();
+    ctx.moveTo(-w, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawRtxShaderScene(ctx, w, h, info, t, progress, actIdx){
+  const minDim = Math.min(w, h);
+  const { rtxTheme, rtxVariant, c1, c2, c3 } = info;
+  const v = rtxVariant || 0;
+
+  /* 1. HELLISH RTX SHADER (Molten magma, obsidian spikes, blood eclipse, chains) */
+  if(rtxTheme === "hell"){
+    if(actIdx === 0){
+      // ACT I: Scorching Magma Fissures & Reflective Obsidian Floor
+      csCam.targetZoom = 0.96 + (progress / 0.26) * 0.34;
+      csCam.targetRot = Math.sin(t * 0.5 + v) * 0.06;
+      drawRtxMirrorFloor(ctx, w, h, c1, c2, t);
+      drawGlowOrb(ctx, 0, h * 0.14, minDim * 0.58, c2, c1, 0.55);
+      // Glowing magma lightning cracks
+      for(let i = 0; i < 8; i++){
+        const a = (i / 8) * Math.PI * 2 + v * 0.4;
+        ctx.beginPath(); ctx.moveTo(0, 0);
+        let rx = 0, ry = 0;
+        for(let s = 1; s <= 7; s++){
+          rx += Math.cos(a + Math.sin(t * 2 + s + i) * 0.35) * 34;
+          ry += Math.sin(a + Math.cos(t * 2 + s + i) * 0.35) * 34;
+          ctx.lineTo(rx, ry);
+        }
+        ctx.strokeStyle = i % 2 === 0 ? c2 : c1;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+      }
+      updateAndDrawParticles(ctx, w, h, c2, c1, t, "rise");
+    }else if(actIdx === 1){
+      // ACT II: Ray-Traced Blood Eclipse / Infernal Portal & Burning Chains
+      csCam.targetZoom = 1.24;
+      csCam.targetRot = Math.sin(t * 0.9) * 0.09;
+      drawFresnelOrb(ctx, 0, -18, 72 + v * 5, c1, c2, c3, t * 1.1);
+      // Diagonal glowing chains
+      for(let ch = -2; ch <= 2; ch++){
+        if(ch === 0) continue;
+        ctx.save();
+        ctx.rotate(ch * 0.38 + Math.sin(t * 1.5 + ch) * 0.04);
+        ctx.strokeStyle = c2;
+        ctx.lineWidth = 3.2;
+        ctx.setLineDash([14, 10]);
+        ctx.lineDashOffset = -t * 48 * Math.sign(ch);
+        ctx.beginPath(); ctx.moveTo(-w, ch * 32); ctx.lineTo(w, ch * 32); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      updateAndDrawParticles(ctx, w, h, c3, c1, t, "rise");
+    }else if(actIdx === 2){
+      // ACT III: Hellfire Supernova Vortex & Volcanic Pillars
+      csCam.targetZoom = 1.46;
+      csCam.targetRot = -0.18 + Math.sin(t * 2.8) * 0.12;
+      drawGodRays(ctx, 18, minDim * 0.95, t * 0.7, c1, c2, 0.45);
+      for(let r = 1; r <= 7; r++){
+        ctx.save();
+        ctx.rotate(t * (r % 2 === 0 ? 1.5 : -1.2));
+        ctx.strokeStyle = r % 2 === 0 ? c2 : c1;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 30 + Math.sin(t * 5 + r) * 8, 0, Math.PI * 1.35);
+        ctx.stroke();
+        ctx.restore();
+      }
+      drawSolsStar(ctx, 110, t * 3.2, c2, c1, 1, 1.7);
+      updateAndDrawParticles(ctx, w, h, c2, c1, t, "warp");
+    }else{
+      // ACT IV: Hellish RTX Climax — Scorching Ray-Traced Corona & Star Reveal
+      csCam.targetZoom = 1.04;
+      csCam.targetRot = Math.sin(t * 0.6) * 0.04;
+      drawRtxMirrorFloor(ctx, w, h, c1, c2, t * 1.5);
+      drawGodRays(ctx, 24, minDim * 1.05, t * 0.35, c2, c1, 0.52);
+      drawSolsStar(ctx, 162 + Math.sin(t * 4.5) * 12, t * 1.4, c3, c1, 1, 2.2);
+      updateAndDrawParticles(ctx, w, h, c3, c2, t, "rise");
+    }
+    return;
+  }
+
+  /* 2. GLITCH RTX SHADER (RGB chromatic split, CRT scanlines, matrix rain, reality tear) */
+  if(rtxTheme === "glitch" || rtxTheme === "reality"){
+    // Persistent subtle CRT scanlines overlay
+    ctx.save();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "rgba(255,255,255,0.035)";
+    for(let y = -h / 2; y < h / 2; y += 6){
+      ctx.fillRect(-w / 2, y, w, 1.5);
+    }
+    ctx.restore();
+
+    if(actIdx === 0){
+      // ACT I: Neon Ray-Traced Cyber Grid + Falling Hex/Code Columns
+      csCam.targetZoom = 1.0 + (progress / 0.26) * 0.32;
+      csCam.targetRot = Math.sin(t * 0.6) * 0.05;
+      drawRtxMirrorFloor(ctx, w, h, c1, c2, t * 1.2);
+      for(let col = -8; col <= 8; col++){
+        const x = col * 28;
+        const yTop = ((t * 140 + col * 73) % (h * 1.1)) - h * 0.55;
+        const g = ctx.createLinearGradient(x, yTop - 90, x, yTop);
+        g.addColorStop(0, "transparent");
+        g.addColorStop(0.8, col % 2 === 0 ? c1 : c2);
+        g.addColorStop(1, "#ffffff");
+        ctx.fillStyle = g;
+        ctx.fillRect(x - 2, yTop - 90, 4, 90);
+      }
+      updateAndDrawParticles(ctx, w, h, c1, c2, t, "drift");
+    }else if(actIdx === 1){
+      // ACT II: RGB Chromatic Split Wireframe Cubes & Reality Slice Tears
+      csCam.targetZoom = 1.24;
+      csCam.targetRot = Math.sin(t * 1.2) * 0.1;
+      const offsets = [[-8, -2, "#ff0055"], [8, 2, "#00f5d4"], [0, 0, "#ffffff"]];
+      offsets.forEach(([ox, oy, col]) => {
+        ctx.save();
+        ctx.translate(ox + Math.sin(t * 24) * 2.5, oy);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.4;
+        for(let k = 1; k <= 4; k++){
+          ctx.save();
+          ctx.rotate(t * (k % 2 === 0 ? 1.1 : -0.8) + k * 0.5);
+          const sz = 42 + k * 34;
+          ctx.strokeRect(-sz / 2, -sz / 2, sz, sz);
+          ctx.restore();
+        }
+        ctx.restore();
+      });
+      // Horizontal glitch tear bars
+      for(let b = 0; b < 7; b++){
+        const by = Math.sin(t * 14 + b * 9) * h * 0.4;
+        const bw = 70 + Math.abs(Math.cos(t * 19 + b)) * 180;
+        const bx = Math.cos(t * 11 + b * 5) * w * 0.28;
+        ctx.fillStyle = b % 2 === 0 ? c1 : c2;
+        ctx.globalAlpha = 0.55;
+        ctx.fillRect(bx - bw / 2, by, bw, 4 + (b % 3) * 3);
+      }
+      ctx.globalAlpha = 1;
+      updateAndDrawParticles(ctx, w, h, c1, c2, t, "drift");
+    }else if(actIdx === 2){
+      // ACT III: Hyper-Speed RGB Tunnel & Chromatic Shockwave Collapse
+      csCam.targetZoom = 1.5;
+      csCam.targetRot = t * 0.52;
+      for(let r = 1; r <= 10; r++){
+        const rad = ((r * 46 - t * 210) % 460 + 460) % 460;
+        ctx.strokeStyle = r % 3 === 0 ? "#ffffff" : (r % 2 === 0 ? c1 : c2);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.rect(-rad / 2, -rad / 2, rad, rad);
+        ctx.stroke();
+      }
+      drawSolsStar(ctx, 124, -t * 4, c1, c2, 1, 1.9);
+      updateAndDrawParticles(ctx, w, h, "#ffffff", c1, t, "warp");
+    }else{
+      // ACT IV: Chromatic RTX Reality Supernova
+      csCam.targetZoom = 1.05;
+      csCam.targetRot = Math.sin(t * 1.4) * 0.05;
+      drawRtxMirrorFloor(ctx, w, h, c2, c1, t * 2);
+      drawGodRays(ctx, 22, minDim * 1.05, t * 0.45, c1, c2, 0.5);
+      // Triple-pass chromatic Sol's star
+      ctx.save(); ctx.translate(-6, 0); drawSolsStar(ctx, 155, t * 1.5, "#ff0055", c2, 0.65, 2.0); ctx.restore();
+      ctx.save(); ctx.translate(6, 0);  drawSolsStar(ctx, 155, t * 1.5, "#00ffff", c1, 0.65, 2.0); ctx.restore();
+      drawSolsStar(ctx, 165 + Math.sin(t * 5) * 10, t * 1.5, "#ffffff", c1, 1, 2.2);
+      updateAndDrawParticles(ctx, w, h, c1, c2, t, "drift");
+    }
+    return;
+  }
+
+  /* 3. VOID RTX SHADER (Light-devouring sphere, gravitational lensing, shadow tendrils) */
+  if(actIdx === 0){
+    // ACT I: Gravitational Lensing Void Sphere & Orbiting Pale Halos
+    csCam.targetZoom = 0.95 + (progress / 0.26) * 0.36;
+    csCam.targetRot = t * 0.09;
+    drawFresnelOrb(ctx, 0, 0, 62, "#020106", c1, c2, t * 0.8);
+    for(let hIdx = 1; hIdx <= 4; hIdx++){
+      ctx.save();
+      ctx.rotate(t * (hIdx % 2 === 0 ? 0.5 : -0.4) + hIdx);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 88 + hIdx * 32, 22 + hIdx * 10, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = hIdx % 2 === 0 ? c1 : c3;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+    updateAndDrawParticles(ctx, w, h, c1, c3, t, "inward");
+  }else if(actIdx === 1){
+    // ACT II: Undulating Abyssal Void Tendrils & Shattered Obsidian Monoliths
+    csCam.targetZoom = 1.24;
+    csCam.targetRot = Math.sin(t * 0.7) * 0.1;
+    for(let ten = 0; ten < 12; ten++){
+      const baseA = (ten / 12) * Math.PI * 2 + t * 0.35;
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      for(let seg = 1; seg <= 10; seg++){
+        const r = seg * 26;
+        const wave = Math.sin(t * 3.5 - seg * 0.6 + ten) * 0.24;
+        ctx.lineTo(Math.cos(baseA + wave) * r, Math.sin(baseA + wave) * r);
+      }
+      ctx.strokeStyle = ten % 2 === 0 ? c1 : c2;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+    }
+    drawFresnelOrb(ctx, 0, 0, 56, "#000000", c3, c1, -t * 1.4);
+    updateAndDrawParticles(ctx, w, h, c1, c2, t, "inward");
+  }else if(actIdx === 2){
+    // ACT III: Inverted Void Eclipse Implosion & Reality Distortion
+    csCam.targetZoom = 1.48;
+    csCam.targetRot = -t * 0.42;
+    drawGodRays(ctx, 18, minDim * 0.95, -t * 0.55, c1, c2, 0.42);
+    for(let ring = 1; ring <= 8; ring++){
+      const r = ((ring * 42 - t * 180) % 340 + 340) % 340;
+      ctx.strokeStyle = ring % 2 === 0 ? c3 : c1;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+    }
+    drawFresnelOrb(ctx, 0, 0, 44, "#000000", "#ffffff", c1, t * 2);
+    updateAndDrawParticles(ctx, w, h, c3, c1, t, "warp");
+  }else{
+    // ACT IV: Void Awakening — Inverted Black Core Inside Blinding Sol's RNG Star
+    csCam.targetZoom = 1.04;
+    csCam.targetRot = 0;
+    drawRtxMirrorFloor(ctx, w, h, c1, c2, t);
+    drawGodRays(ctx, 24, minDim * 1.05, t * 0.3, c1, c3, 0.5);
+    drawSolsStar(ctx, 164 + Math.sin(t * 4) * 12, t * 1.2, c3, c1, 1, 2.2);
+    // Iconic dark void pupil inside the blinding star
+    ctx.save();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fillStyle = "#020106"; ctx.fill();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.restore();
+    updateAndDrawParticles(ctx, w, h, "#ffffff", c1, t, "drift");
+  }
+}
+
 function drawUniqueScene(ctx, w, h, info, t, progress, actIdx){
   const cx = w / 2;
   const cy = h / 2;
@@ -2943,6 +3719,13 @@ function drawUniqueScene(ctx, w, h, info, t, progress, actIdx){
   ctx.scale(csCam.zoom, csCam.zoom);
   ctx.rotate(csCam.rot);
   ctx.globalCompositeOperation = "lighter";
+
+  /* ---------- 25 NEW RTX-SHADER MULTI-ACT CINEMATIC THEMES ---------- */
+  if(scene === "rtx_shader"){
+    drawRtxShaderScene(ctx, w, h, info, t, progress, actIdx);
+    ctx.restore();
+    return;
+  }
 
   /* ---------- TIERS UNDER 1T (UPGRADED SOL'S RNG GLOW + CAMERA) ---------- */
   if(scene === "rare_crystals"){
@@ -3565,8 +4348,9 @@ function playRareCutscene(entry, isReplay = false){
   void cs.offsetWidth;
   cs.classList.add("show");
 
-  const isMillionPlus = entry.n >= 1e6;
-  const isTrillionPlus = entry.n >= 1e12;
+  const isRtx = info.scene === "rtx_shader";
+  const isMillionPlus = entry.n >= 1e6 || isRtx;
+  const isTrillionPlus = entry.n >= 1e12 || isRtx;
 
   if(isMillionPlus) cs.classList.add("cinema-bars");
   if(isTrillionPlus) cs.classList.add("movie-bars");

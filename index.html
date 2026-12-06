@@ -887,15 +887,13 @@ html,body{
 .btn-replay:active{transform:scale(.93);}
 
 /* =========================================================
-   SOL'S RNG MULTI-STAGE CINEMATIC CUTSCENE ENGINE
+   30-SECOND MULTI-ACT CINEMATIC MOVIE CUTSCENE ENGINE
    ========================================================= */
 #cutscene{
   position:fixed;
   inset:0;
   z-index:100;
-  background:radial-gradient(circle at 50% 50%, rgba(16,12,32,.92) 0%, #020106 100%);
-  backdrop-filter:blur(26px);
-  -webkit-backdrop-filter:blur(26px);
+  background:#020106;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -905,7 +903,7 @@ html,body{
   pointer-events:none;
   opacity:0;
   overflow:hidden;
-  transition:opacity .32s cubic-bezier(.22,1,.36,1);
+  transition:opacity .38s cubic-bezier(.22,1,.36,1);
   will-change:opacity;
 }
 #cutscene.show{
@@ -913,24 +911,34 @@ html,body{
   pointer-events:auto;
 }
 
-/* Cinema Letterbox Bars for 1M+ and Trillion+ Masterpieces */
+/* Widescreen Cinema Letterbox Bars */
 .cs-bar-top, .cs-bar-bot{
   position:absolute;
   left:0;right:0;
   height:0;
   background:#000000;
   z-index:20;
-  transition:height .65s cubic-bezier(.22,1,.36,1);
+  transition:height .8s cubic-bezier(.22,1,.36,1);
 }
-.cs-bar-top{top:0;border-bottom:1px solid rgba(255,255,255,.12);}
-.cs-bar-bot{bottom:0;border-top:1px solid rgba(255,255,255,.12);}
+.cs-bar-top{top:0;border-bottom:1px solid rgba(255,255,255,.14);}
+.cs-bar-bot{bottom:0;border-top:1px solid rgba(255,255,255,.14);}
 #cutscene.cinema-bars .cs-bar-top,
 #cutscene.cinema-bars .cs-bar-bot{
-  height:11vh;
+  height:10vh;
 }
-#cutscene.trillion-bars .cs-bar-top,
-#cutscene.trillion-bars .cs-bar-bot{
-  height:14vh;
+#cutscene.movie-bars .cs-bar-top,
+#cutscene.movie-bars .cs-bar-bot{
+  height:13.5vh;
+}
+
+/* Full-Viewport Procedural Movie & Particle Canvas */
+#cs-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
 }
 
 /* Screen Flash & Camera Shake */
@@ -943,194 +951,141 @@ html,body{
   pointer-events:none;
 }
 #cutscene.flash-trigger .cs-flash{
-  animation:cinemaFlash .75s cubic-bezier(.16,1,.3,1) forwards;
+  animation:cinemaFlash .85s cubic-bezier(.16,1,.3,1) forwards;
 }
 @keyframes cinemaFlash{
-  0%{opacity:.95;}
+  0%{opacity:.96;}
   100%{opacity:0;}
 }
 
 #cutscene.shake-heavy{
-  animation:cameraShake .55s cubic-bezier(.36,.07,.19,.97) both;
+  animation:cameraShake .65s cubic-bezier(.36,.07,.19,.97) both;
 }
 @keyframes cameraShake{
   0%,100%{transform:translate3d(0,0,0);}
-  15%{transform:translate3d(-7px, 5px, 0) rotate(-.6deg);}
-  30%{transform:translate3d(6px, -6px, 0) rotate(.6deg);}
-  45%{transform:translate3d(-5px, -4px, 0) rotate(-.4deg);}
-  60%{transform:translate3d(5px, 4px, 0) rotate(.4deg);}
+  15%{transform:translate3d(-8px, 6px, 0) rotate(-.7deg);}
+  30%{transform:translate3d(7px, -7px, 0) rotate(.7deg);}
+  45%{transform:translate3d(-6px, -5px, 0) rotate(-.5deg);}
+  60%{transform:translate3d(6px, 5px, 0) rotate(.5deg);}
   75%{transform:translate3d(-3px, 2px, 0);}
 }
 
-/* Particle Canvas Layer for Trillion+ Masterpieces */
-#cs-canvas{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:1;
-  pointer-events:none;
-}
-
-/* Nebula & Dimensional Rings */
-.cs-nebula{
-  position:absolute;
-  width:460px;height:460px;
-  border-radius:50%;
-  background:radial-gradient(circle, var(--c,#c084fc) 0%, var(--c2,#38bdf8) 38%, transparent 72%);
-  filter:blur(52px);
-  opacity:0;
-  z-index:1;
-  transform:scale(.4);
-  transition:opacity 1s ease, transform 2.4s cubic-bezier(.16,1,.3,1);
-}
-#cutscene.show .cs-nebula{
-  opacity:.42;
-  transform:scale(1.25);
-}
-
-.cs-beams{
-  position:absolute;
-  width:420px;height:420px;
-  border-radius:50%;
-  background:conic-gradient(
-    from 0deg,
-    transparent 0deg, var(--c,#c084fc) 12deg, transparent 24deg,
-    transparent 60deg, var(--c2,#38bdf8) 72deg, transparent 84deg,
-    transparent 120deg, var(--c,#c084fc) 132deg, transparent 144deg,
-    transparent 180deg, var(--c2,#38bdf8) 192deg, transparent 204deg,
-    transparent 240deg, var(--c,#c084fc) 252deg, transparent 264deg,
-    transparent 300deg, var(--c2,#38bdf8) 312deg, transparent 324deg,
-    transparent 360deg
-  );
-  -webkit-mask-image:radial-gradient(circle, transparent 8%, #000 32%, #000 66%, transparent 76%);
-  mask-image:radial-gradient(circle, transparent 8%, #000 32%, #000 66%, transparent 76%);
-  opacity:.48;
-  z-index:2;
-  will-change:transform;
-}
-#cutscene.show .cs-beams{animation:spinBeams 3.2s linear infinite;}
-
-.cs-ring{
-  position:absolute;
-  border-radius:50%;
-  border:2px dashed var(--c,#c084fc);
-  opacity:0;
-  z-index:3;
-  pointer-events:none;
-}
-.cs-ring-1{width:190px;height:190px;}
-.cs-ring-2{width:270px;height:270px;border-style:solid;border-width:1px;border-color:var(--c2,#ffffff);}
-#cutscene.show .cs-ring-1{opacity:.65;animation:spinBeams 4s linear infinite;}
-#cutscene.show .cs-ring-2{opacity:.45;animation:spinBeamsRev 6s linear infinite;}
-
-.cs-core{
+/* Movie Narrative Prologue & Subtitle Stage */
+.cs-narrative{
   position:relative;
-  width:150px;height:150px;
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:22px;
-  z-index:4;
+  z-index:10;
+  max-width:340px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  pointer-events:none;
 }
-.cs-flare{
-  width:22px;height:22px;
-  border-radius:50%;
-  background:#ffffff;
-  box-shadow:0 0 34px 10px var(--c,#c084fc), 0 0 90px 32px var(--c2,#c084fc);
-  transform:scale(.2);
-  will-change:transform,opacity;
-}
-.cs-flare::before,.cs-flare::after{
-  content:"";
-  position:absolute;left:50%;top:50%;
-  transform:translate(-50%,-50%);
-  background:linear-gradient(90deg, transparent, #ffffff, var(--c,#c084fc), #ffffff, transparent);
-  border-radius:999px;
-  box-shadow:0 0 22px var(--c,#c084fc);
-}
-.cs-flare::before{width:230px;height:3px;}
-.cs-flare::after{width:3px;height:230px;}
-
-.cs-wave{
-  position:absolute;
-  width:36px;height:36px;
-  border-radius:50%;
-  border:2px solid var(--c,#c084fc);
-  opacity:0;
-  will-change:transform,opacity;
-}
-.cs-wave-2{
-  animation-delay:.32s !important;
-  border-color:var(--c2,#ffffff);
-}
-#cutscene.show .cs-flare{animation:flareBurst 1.8s cubic-bezier(.22,1,.36,1) forwards;}
-#cutscene.show .cs-wave{animation:waveOut 1.6s cubic-bezier(.22,1,.36,1) forwards;}
-
-/* Movie-Style Prologue Quote for 1M+ and 1T+ Masterpieces */
-.cs-quote{
-  font-size:13px;
-  font-weight:700;
-  font-style:italic;
-  letter-spacing:2.4px;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.88);
-  text-shadow:0 0 18px var(--c,#c084fc);
-  margin-bottom:10px;
-  opacity:0;
-  transform:translate3d(0,10px,0);
-  z-index:5;
-}
-#cutscene.show .cs-quote{
-  animation:revealUp .7s .15s cubic-bezier(.22,1,.36,1) forwards;
-}
-
-.cs-label{
-  font-size:clamp(26px, 8.2vw, 38px);
-  font-weight:900;
+.cs-act-badge{
+  font-size:10px;
+  font-weight:800;
   letter-spacing:3px;
   text-transform:uppercase;
+  color:var(--c,#c084fc);
   opacity:0;
-  transform:translate3d(0,16px,0) scale(.86);
-  z-index:5;
-  will-change:transform,opacity;
+  transform:translateY(8px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.cs-act-badge.vis{
+  opacity:.85;
+  transform:translateY(0);
+}
+.cs-quote{
+  font-size:14.5px;
+  font-weight:700;
+  font-style:italic;
+  letter-spacing:2px;
+  line-height:1.45;
+  text-transform:uppercase;
+  color:#ffffff;
+  text-shadow:0 0 22px var(--c,#c084fc), 0 2px 10px rgba(0,0,0,.9);
+  min-height:42px;
+  opacity:0;
+  transform:translate3d(0, 12px, 0) scale(.97);
+  transition:opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1);
+}
+.cs-quote.vis{
+  opacity:1;
+  transform:translate3d(0, 0, 0) scale(1);
+}
+.cs-title-block{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  margin-top:8px;
+  opacity:0;
+  transform:translate3d(0, 22px, 0) scale(.84);
+  transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);
+}
+.cs-title-block.vis{
+  opacity:1;
+  transform:translate3d(0, 0, 0) scale(1);
+}
+.cs-label{
+  font-size:clamp(28px, 8.8vw, 42px);
+  font-weight:900;
+  letter-spacing:3.5px;
+  text-transform:uppercase;
+  filter:drop-shadow(0 0 24px rgba(0,0,0,.9));
 }
 .cs-sub{
   font-size:15px;
-  font-weight:700;
+  font-weight:800;
   color:#f8f6ff;
-  margin-top:8px;
-  letter-spacing:1px;
-  opacity:0;
-  z-index:5;
+  letter-spacing:1.2px;
   font-variant-numeric:tabular-nums;
+  text-shadow:0 2px 12px rgba(0,0,0,.95);
 }
-.cs-skip{
-  position:absolute;
-  bottom:calc(var(--safe-bot) + 18px);
+.cs-track-credit{
   font-size:10.5px;
   font-weight:700;
-  letter-spacing:1.4px;
+  letter-spacing:1.5px;
   text-transform:uppercase;
-  color:rgba(255,255,255,.45);
+  color:rgba(255,255,255,.72);
+  margin-top:4px;
+}
+
+/* Movie Progress Bar & Skip */
+.cs-footer{
+  position:absolute;
+  bottom:calc(var(--safe-bot) + 14px);
+  left:24px;
+  right:24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
   z-index:30;
 }
-#cutscene.show .cs-label{animation:revealUp .65s .35s cubic-bezier(.22,1,.36,1) forwards;}
-#cutscene.show .cs-sub{animation:revealUp .65s .52s cubic-bezier(.22,1,.36,1) forwards;}
+.cs-progress-track{
+  width:100%;
+  max-width:260px;
+  height:3px;
+  border-radius:999px;
+  background:rgba(255,255,255,.16);
+  overflow:hidden;
+}
+.cs-progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg, var(--c,#c084fc), var(--c2,#38bdf8));
+  box-shadow:0 0 10px var(--c,#c084fc);
+}
+.cs-skip{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.48);
+}
 
-@keyframes spinBeams{to{transform:rotate(360deg);}}
-@keyframes spinBeamsRev{to{transform:rotate(-360deg);}}
-@keyframes flareBurst{
-  0%{transform:scale(.12) rotate(0deg);opacity:0;}
-  25%{transform:scale(1.25) rotate(45deg);opacity:1;}
-  75%{transform:scale(.95) rotate(95deg);opacity:1;}
-  100%{transform:scale(1.85) rotate(140deg);opacity:0;}
-}
-@keyframes waveOut{
-  0%{transform:scale(.45);opacity:.95;}
-  100%{transform:scale(8.5);opacity:0;}
-}
-@keyframes revealUp{
-  to{opacity:1;transform:translate3d(0,0,0) scale(1);}
-}
 @keyframes shimmer{
   0%{background-position:0% 50%;}
   100%{background-position:200% 50%;}
@@ -1314,7 +1269,7 @@ html,body{
       <div class="sheet-header">
         <div>
           <div class="sheet-title">Cutscene Vault</div>
-          <div class="sheet-sub">Rewatch unlocked rare & cosmic cutscenes</div>
+          <div class="sheet-sub">Rewatch unlocked 30s movie & rare cutscenes</div>
         </div>
         <button class="sheet-close" onclick="closeVaultMenu()">DONE</button>
       </div>
@@ -1324,60 +1279,138 @@ html,body{
   </div>
 </div>
 
-<!-- Multi-Stage Cinematic Cutscene Overlay -->
+<!-- 30-Second Multi-Act Cinematic Cutscene Overlay -->
 <div id="cutscene" onclick="dismissCutscene()">
   <div class="cs-bar-top"></div>
   <div class="cs-bar-bot"></div>
   <div class="cs-flash"></div>
   <canvas id="cs-canvas"></canvas>
-  <div class="cs-nebula"></div>
-  <div class="cs-beams"></div>
-  <div class="cs-ring cs-ring-1"></div>
-  <div class="cs-ring cs-ring-2"></div>
-  <div class="cs-core">
-    <div class="cs-wave"></div>
-    <div class="cs-wave cs-wave-2"></div>
-    <div class="cs-flare"></div>
+
+  <div class="cs-narrative">
+    <div id="cs-act-badge" class="cs-act-badge"></div>
+    <div id="cs-quote" class="cs-quote"></div>
+    <div id="cs-title-block" class="cs-title-block">
+      <div id="cs-label" class="cs-label"></div>
+      <div id="cs-sub" class="cs-sub"></div>
+      <div id="cs-track-credit" class="cs-track-credit"></div>
+    </div>
   </div>
-  <div id="cs-quote" class="cs-quote"></div>
-  <div id="cs-label" class="cs-label"></div>
-  <div id="cs-sub" class="cs-sub"></div>
-  <div class="cs-skip">Tap anywhere to skip</div>
+
+  <div class="cs-footer">
+    <div class="cs-progress-track">
+      <div id="cs-progress-fill" class="cs-progress-fill"></div>
+    </div>
+    <div class="cs-skip">Tap anywhere to skip</div>
+  </div>
 </div>
 
 <script>
-const STORAGE_KEY = "mekmek_iphone16_prod_v4";
+const STORAGE_KEY = "mekmek_iphone16_prod_v5";
 const POTION_PULLS = 10;
 const TILE_W = 94;
 const TILE_GAP = 8;
 const TILE_STEP = TILE_W + TILE_GAP;
 const WIN_INDEX = 44;
 const TOTAL_TILES = 52;
-const MAX_ROLL_CAP = 777e33; // 777 Decillion (7.77 x 10^35)
+const MAX_ROLL_CAP = 777e33; // 777 Decillion
 
-// Rarity Table from 1 up to 777 Decillion
+// Distinct Scene Archetypes, Durations, Quotes & Progressive Metal / Orchestral Tracks
 const RARITY_TIERS = [
-  { min: 1e33,  name: "Omega",       pot: 10, c1: "#ff0055", c2: "#00ffcc", song: "omega",       quote: "THE END OF ALL PROBABILITY" },
-  { min: 1e27,  name: "Singularity", pot: 9,  c1: "#a855f7", c2: "#38bdf8", song: "singularity", quote: "SPACE AND TIME COLLAPSE INTO ONE" },
-  { min: 1e21,  name: "Eternity",    pot: 8,  c1: "#67e8f9", c2: "#e879f9", song: "eternity",    quote: "BEYOND THE REACH OF INFINITY" },
-  { min: 1e18,  name: "Sovereign",   pot: 7,  c1: "#f43f5e", c2: "#facc15", song: "sovereign",   quote: "A SUPREME RULER AWAKENS" },
-  { min: 1e15,  name: "Archangel",   pot: 6,  c1: "#fef08a", c2: "#ffffff", song: "archangel",   quote: "HEAVENS SHATTER IN GOLDEN LIGHT" },
-  { min: 1e12,  name: "Abyssal",     pot: 6,  c1: "#3b82f6", c2: "#9333ea", song: "abyssal",     quote: "FROM THE DEEPEST VOID IT RISES..." },
-  { min: 1e9,   name: "Galactic",    pot: 5,  c1: "#67e8f9", c2: "#ec4899", song: "galactic",    quote: "A BILLION STARS ALIGN" },
-  { min: 1e7,   name: "Astral",      pot: 5,  c1: "#38bdf8", c2: "#c084fc", song: "astral",      quote: "ECHOES ACROSS THE COSMOS" },
-  { min: 1e6,   name: "Divine",      pot: 5,  c1: "#fde047", c2: "#fb923c", song: "divine",      quote: "RADIANCE DESCENDS UPON YOU" },
-  { min: 250e3, name: "Celestial",   pot: 5,  c1: "#7dd3fc", c2: "#818cf8", song: "sfx_exotic",  quote: "" },
-  { min: 100e3, name: "Exotic",      pot: 5,  c1: "#e879f9", c2: "#c084fc", song: "sfx_exotic",  quote: "" },
-  { min: 25e3,  name: "Mythic",      pot: 4,  c1: "#fb7185", c2: "#f43f5e", song: "sfx_mythic",  quote: "" },
-  { min: 10e3,  name: "Legendary",   pot: 4,  c1: "#facc15", c2: "#fb923c", song: "sfx_legend",  quote: "" },
-  { min: 5e3,   name: "Epic",        pot: 3,  c1: "#c084fc", c2: "#a855f7", song: "sfx_epic",    quote: "" },
-  { min: 2500,  name: "Super Rare",  pot: 3,  c1: "#22d3ee", c2: "#38bdf8", song: "sfx_super",   quote: "" },
-  { min: 1000,  name: "Rare",        pot: 2,  c1: "#38bdf8", c2: "#60a5fa", song: "sfx_rare",    quote: "" },
-  { min: 250,   name: "Uncommon",    pot: 2,  c1: "#4ade80", c2: "#10b981", song: "sfx_uncommon",quote: "" },
-  { min: 1,     name: "Common",      pot: 0,  c1: "#9ca3af", c2: "#6b7280", song: "sfx_common",  quote: "" },
+  {
+    min: 1e33, name: "Omega", pot: 10, c1: "#ff0055", c2: "#00ffcc",
+    scene: "omega_finale", dur: 36000, trackLabel: "♪ Dream Theater Style · Octavarium Finale",
+    acts: [
+      { t: 0.00, badge: "ACT I · THE END OF PROBABILITY", quote: "ALL TIMELINES CONVERGE AT ZERO..." },
+      { t: 0.25, badge: "ACT II · DIMENSIONAL SHATTER", quote: "REALITY FRACTURES INTO PURE LIGHT" },
+      { t: 0.52, badge: "ACT III · OMEGA CONVERGENCE", quote: "BEYOND 777 DECILLION ODDS..." },
+      { t: 0.72, badge: "FINAL REVELATION", quote: "" }
+    ]
+  },
+  {
+    min: 1e27, name: "Singularity", pot: 9, c1: "#a855f7", c2: "#38bdf8",
+    scene: "black_hole", dur: 34000, trackLabel: "♪ Dream Theater Style · The Count of Tuscany",
+    acts: [
+      { t: 0.00, badge: "ACT I · GRAVITATIONAL COLLAPSE", quote: "LIGHT CANNOT ESCAPE THE HORIZON..." },
+      { t: 0.28, badge: "ACT II · EVENT HORIZON", quote: "SPACE BENDS AROUND A SINGLE POINT" },
+      { t: 0.55, badge: "ACT III · RELATIVISTIC JET", quote: "MASS INFINITE · TIME STANDS STILL" },
+      { t: 0.74, badge: "SINGULARITY AWAKENED", quote: "" }
+    ]
+  },
+  {
+    min: 1e21, name: "Eternity", pot: 8, c1: "#67e8f9", c2: "#e879f9",
+    scene: "chronos_clock", dur: 33000, trackLabel: "♪ Dream Theater Style · Metropolis Pt. 1",
+    acts: [
+      { t: 0.00, badge: "ACT I · WHEELS OF TIME", quote: "A BILLION CENTURIES PASS IN A BREATH..." },
+      { t: 0.28, badge: "ACT II · CELESTIAL CLOCKWORK", quote: "THE PENDULUM SWINGS BEYOND FOREVER" },
+      { t: 0.55, badge: "ACT III · TIMELESS ASCENSION", quote: "NEITHER BEGINNING NOR END" },
+      { t: 0.74, badge: "ETERNITY UNLOCKED", quote: "" }
+    ]
+  },
+  {
+    min: 1e18, name: "Sovereign", pot: 7, c1: "#f43f5e", c2: "#facc15",
+    scene: "imperial_crown", dur: 32000, trackLabel: "♪ Dream Theater Style · Pull Me Under",
+    acts: [
+      { t: 0.00, badge: "ACT I · THE THRONE ROOM", quote: "EMPIRES BOW BEFORE THE CROWN..." },
+      { t: 0.28, badge: "ACT II · CRIMSON CORONATION", quote: "FORGED IN THE HEART OF DYING STARS" },
+      { t: 0.55, badge: "ACT III · ROYAL DECREE", quote: "ABSOLUTE DOMINION OVER CHANCE" },
+      { t: 0.74, badge: "ALL HAIL THE SOVEREIGN", quote: "" }
+    ]
+  },
+  {
+    min: 1e15, name: "Archangel", pot: 6, c1: "#fef08a", c2: "#ffffff",
+    scene: "seraph_wings", dur: 32000, trackLabel: "♪ Dream Theater Style · The Spirit Carries On",
+    acts: [
+      { t: 0.00, badge: "ACT I · HEAVENS OPEN", quote: "IF I DIE TOMORROW, I'D BE ALRIGHT..." },
+      { t: 0.28, badge: "ACT II · SIX WINGS OF GOLD", quote: "BECAUSE I BELIEVE THAT AFTER WE'RE GONE" },
+      { t: 0.55, badge: "ACT III · SERAPHIC GRACE", quote: "THE SPIRIT CARRIES ON IN RADIANT LIGHT" },
+      { t: 0.74, badge: "ARCHANGEL DESCENDS", quote: "" }
+    ]
+  },
+  {
+    min: 1e12, name: "Abyssal", pot: 6, c1: "#3b82f6", c2: "#9333ea",
+    scene: "abyssal_vortex", dur: 30000, trackLabel: "♪ Deep Oceanic Requiem · 30s Cinema",
+    acts: [
+      { t: 0.00, badge: "ACT I · THE TRENCH", quote: "BENEATH A TRILLION FATHOMS OF DARKNESS..." },
+      { t: 0.28, badge: "ACT II · LEVIATHAN STIRS", quote: "THE DEEPEST VOID OPENS ITS EYES" },
+      { t: 0.55, badge: "ACT III · TIDAL MAELSTROM", quote: "NOTHING SURVIVES THE ABYSS" },
+      { t: 0.74, badge: "ABYSSAL RISEN", quote: "" }
+    ]
+  },
+  {
+    min: 1e9, name: "Galactic", pot: 5, c1: "#67e8f9", c2: "#ec4899",
+    scene: "spiral_galaxy", dur: 9000, trackLabel: "♪ Nebula Overdrive Synth",
+    acts: [
+      { t: 0.00, badge: "COSMIC ALIGNMENT", quote: "A BILLION WORLDS REVOLVE AS ONE" },
+      { t: 0.45, badge: "GALACTIC CORE", quote: "" }
+    ]
+  },
+  {
+    min: 1e7, name: "Astral", pot: 5, c1: "#38bdf8", c2: "#c084fc",
+    scene: "constellation", dur: 7500, trackLabel: "♪ Astral Projection Theme",
+    acts: [
+      { t: 0.00, badge: "ASTRAL PLANE", quote: "YOUR SOUL DRIFTS BEYOND THE STARS" },
+      { t: 0.45, badge: "ASTRAL MANIFEST", quote: "" }
+    ]
+  },
+  {
+    min: 1e6, name: "Divine", pot: 5, c1: "#fde047", c2: "#fb923c",
+    scene: "solar_pillars", dur: 6500, trackLabel: "♪ Solar Sanctum Hymn",
+    acts: [
+      { t: 0.00, badge: "DIVINE INTERVENTION", quote: "GOLDEN PILLARS PIERCE THE SKY" },
+      { t: 0.45, badge: "DIVINE BLESSING", quote: "" }
+    ]
+  },
+  { min: 250e3, name: "Celestial",  pot: 5, c1: "#7dd3fc", c2: "#818cf8", scene: "celestial_halo", dur: 3200, trackLabel: "", acts: [] },
+  { min: 100e3, name: "Exotic",     pot: 5, c1: "#e879f9", c2: "#c084fc", scene: "exotic_prism",   dur: 2800, trackLabel: "", acts: [] },
+  { min: 25e3,  name: "Mythic",     pot: 4, c1: "#fb7185", c2: "#f43f5e", scene: "mythic_petals",  dur: 2400, trackLabel: "", acts: [] },
+  { min: 10e3,  name: "Legendary",  pot: 4, c1: "#facc15", c2: "#fb923c", scene: "legend_blades",  dur: 2100, trackLabel: "", acts: [] },
+  { min: 5e3,   name: "Epic",       pot: 3, c1: "#c084fc", c2: "#a855f7", scene: "epic_runes",     dur: 1800, trackLabel: "", acts: [] },
+  { min: 2500,  name: "Super Rare", pot: 3, c1: "#22d3ee", c2: "#38bdf8", scene: "super_lightning",dur: 1500, trackLabel: "", acts: [] },
+  { min: 1000,  name: "Rare",       pot: 2, c1: "#38bdf8", c2: "#60a5fa", scene: "rare_crystals",  dur: 1300, trackLabel: "", acts: [] },
+  { min: 250,   name: "Uncommon",   pot: 2, c1: "#4ade80", c2: "#10b981", scene: "none",           dur: 0,    trackLabel: "", acts: [] },
+  { min: 1,     name: "Common",     pot: 0, c1: "#9ca3af", c2: "#6b7280", scene: "none",           dur: 0,    trackLabel: "", acts: [] },
 ];
 
-// Potion Visual Color Themes (Green, Blue, Purple, Red, Gold, Cosmic)
 const POTION_THEMES = {
   2:  { label: "Emerald Luck Potion",  c1: "#4ade80", c2: "#059669", glow: "rgba(74,222,128,.55)" },
   3:  { label: "Sapphire Luck Potion", c1: "#38bdf8", c2: "#1d4ed8", glow: "rgba(56,189,248,.55)" },
@@ -1433,7 +1466,7 @@ function defaultState(){
     highest_roll: 0,
     total_pulls: 0,
     history: [],
-    unlocked_cutscenes: {} // keyed by rarity name -> best entry { n, tier, xy, z }
+    unlocked_cutscenes: {}
   };
 }
 
@@ -1458,13 +1491,13 @@ function saveState(){
 
 let state = loadState();
 let selectedPotions = {};
-let csTimer = null;
+let csRaf = null;
 let edgeTimer = null;
 let reelRaf = null;
-let particleRaf = null;
 let activeSpinFinish = null;
 let audioCtx = null;
 let activeMusicNodes = [];
+let musicInterval = null;
 
 /* Large Number Formatter up to 777 Decillion */
 const SUFFIXES = [
@@ -1519,7 +1552,8 @@ function tierClass(name){
 }
 
 /* =========================================================
-   WEB AUDIO SYNTHESIZER: DISTINCT SFX (<1M) & SONGS (>=1M)
+   WEB AUDIO ENGINE: UNIQUE SFX (<1M), SONGS (1M+),
+   AND DREAM THEATER PROGRESSIVE ANTHEMS (100T+)
    ========================================================= */
 function ensureAudio(){
   if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1528,6 +1562,10 @@ function ensureAudio(){
 }
 
 function stopCurrentAudio(){
+  if(musicInterval){
+    clearInterval(musicInterval);
+    musicInterval = null;
+  }
   activeMusicNodes.forEach(node => {
     try{
       if(node.stop) node.stop();
@@ -1554,7 +1592,7 @@ function playTick(pitch = 620, gainVal = 0.03){
   }catch(_){}
 }
 
-function playTone(ctx, freq, startOffset, duration, type = "sine", peakGain = 0.05, slideTo = null){
+function playNote(ctx, freq, startOffset, duration, type = "sine", peakGain = 0.045, slideTo = null){
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = type;
@@ -1569,136 +1607,206 @@ function playTone(ctx, freq, startOffset, duration, type = "sine", peakGain = 0.
   osc.connect(gain);
   gain.connect(ctx.destination);
   osc.start(t0);
-  osc.stop(t0 + duration + 0.02);
+  osc.stop(t0 + duration + 0.03);
   activeMusicNodes.push(osc, gain);
 }
 
-function playRarityAudio(info){
+// MIDI note to Hz helper
+function mtof(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+
+function playRarityAudio(info, durationMs){
   if(!state.sfx_enabled) return;
   try{
     const ctx = ensureAudio();
     stopCurrentAudio();
 
-    switch(info.song){
-      case "sfx_common":
-        playTone(ctx, 320, 0, 0.12, "sine", 0.025);
-        break;
-      case "sfx_uncommon":
-        playTone(ctx, 440, 0, 0.16, "triangle", 0.04);
-        playTone(ctx, 554.37, 0.07, 0.22, "triangle", 0.045);
-        break;
-      case "sfx_rare":
-        // Bright crystal arpeggio
-        [523.25, 659.25, 783.99].forEach((f, i) => playTone(ctx, f, i * 0.06, 0.35, "sine", 0.05));
-        break;
-      case "sfx_super":
-        // Dual shimmer sweep
-        [587.33, 739.99, 880, 1174.66].forEach((f, i) => playTone(ctx, f, i * 0.05, 0.4, "triangle", 0.05));
-        break;
-      case "sfx_epic":
-        // Deep mystic chord + chime
-        playTone(ctx, 146.83, 0, 0.75, "sawtooth", 0.025);
-        [440, 523.25, 659.25, 880].forEach((f, i) => playTone(ctx, f, 0.05 + i * 0.06, 0.5, "sine", 0.05));
-        break;
-      case "sfx_legend":
-        // Brass fanfare burst
-        [392.00, 493.88, 587.33, 783.99].forEach((f, i) => playTone(ctx, f, i * 0.08, 0.65, "sawtooth", 0.032));
-        playTone(ctx, 1567.98, 0.32, 0.6, "sine", 0.045);
-        break;
-      case "sfx_mythic":
-        // Dramatic rose-pulse synth
-        playTone(ctx, 110, 0, 0.9, "sawtooth", 0.035, 130.81);
-        [440, 554.37, 659.25, 830.61, 1108.73].forEach((f, i) => playTone(ctx, f, i * 0.07, 0.65, "triangle", 0.05));
-        break;
-      case "sfx_exotic":
-        // Dimensional warp sweep + harmonic bell
-        playTone(ctx, 180, 0, 0.6, "sine", 0.05, 920);
-        [523.25, 659.25, 987.77, 1318.51].forEach((f, i) => playTone(ctx, f, 0.15 + i * 0.06, 0.7, "sine", 0.05));
-        break;
-
-      /* SONGS FOR RARITIES >= 1,000,000 (1M+) */
-      case "divine": {
-        // Heavenly Choir & Harp Melody (3.2s)
-        const melody = [523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 1046.50, 1318.51];
-        playTone(ctx, 130.81, 0, 3.2, "sine", 0.05);
-        playTone(ctx, 261.63, 0, 3.2, "triangle", 0.035);
-        melody.forEach((f, i) => playTone(ctx, f, i * 0.34, 0.75, "sine", 0.055));
-        break;
+    // 1. UNDER 1 MILLION: DISTINCT SOUND EFFECTS PER RARITY
+    if(info.min < 1e6){
+      switch(info.scene){
+        case "none":
+          if(info.min >= 250){
+            playNote(ctx, 440, 0, 0.16, "triangle", 0.04);
+            playNote(ctx, 554.37, 0.07, 0.22, "triangle", 0.045);
+          }else{
+            playNote(ctx, 320, 0, 0.12, "sine", 0.025);
+          }
+          break;
+        case "rare_crystals":
+          // Sparkling Crystal Bell Chime
+          [783.99, 1046.5, 1318.51, 1567.98].forEach((f, i) => playNote(ctx, f, i * 0.07, 0.45, "sine", 0.05));
+          break;
+        case "super_lightning":
+          // Electric Plasma Crack + High Sub-Drop
+          playNote(ctx, 1400, 0, 0.25, "sawtooth", 0.04, 180);
+          [587.33, 880, 1174.66, 1760].forEach((f, i) => playNote(ctx, f, 0.08 + i * 0.05, 0.4, "triangle", 0.045));
+          break;
+        case "epic_runes":
+          // Arcane Rune Choir & Deep Organ Fifth
+          playNote(ctx, 130.81, 0, 1.2, "sawtooth", 0.028);
+          playNote(ctx, 196.00, 0, 1.2, "sawtooth", 0.024);
+          [523.25, 622.25, 783.99, 1046.5].forEach((f, i) => playNote(ctx, f, 0.1 + i * 0.1, 0.7, "sine", 0.05));
+          break;
+        case "legend_blades":
+          // Heroic Golden Brass Fanfare
+          [392.00, 493.88, 587.33, 783.99, 987.77].forEach((f, i) => playNote(ctx, f, i * 0.09, 0.85, "sawtooth", 0.032));
+          playNote(ctx, 1567.98, 0.45, 0.9, "sine", 0.05);
+          break;
+        case "mythic_petals":
+          // Crimson Rose Harp & Velvet Sub-Bass
+          playNote(ctx, 98.00, 0, 1.5, "sine", 0.055);
+          [440, 523.25, 659.25, 830.61, 987.77, 1318.51].forEach((f, i) => playNote(ctx, f, i * 0.11, 0.85, "triangle", 0.048));
+          break;
+        case "exotic_prism":
+          // Dimensional Prism Warp + Sci-Fi Harmonic
+          playNote(ctx, 160, 0, 0.8, "sine", 0.05, 1100);
+          [493.88, 739.99, 987.77, 1479.98, 1975.53].forEach((f, i) => playNote(ctx, f, 0.25 + i * 0.09, 0.95, "sine", 0.048));
+          break;
+        case "celestial_halo":
+          // Angelic Harp Glissando + Shimmer Pad
+          [261.63, 392.00, 493.88].forEach(f => playNote(ctx, f, 0, 2.2, "sine", 0.035));
+          [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98, 1975.53].forEach((f, i) => playNote(ctx, f, i * 0.14, 1.1, "triangle", 0.045));
+          break;
       }
-      case "astral": {
-        // Space Synthwave Arpeggio Song (3.4s)
-        const arp = [220, 261.63, 329.63, 440, 523.25, 659.25, 880, 659.25, 523.25, 659.25, 880, 1046.5];
-        playTone(ctx, 55, 0, 3.4, "sawtooth", 0.035);
-        arp.forEach((f, i) => playTone(ctx, f, i * 0.25, 0.45, "triangle", 0.05));
-        break;
-      }
-      case "galactic": {
-        // Cosmic Symphony Theme (3.6s)
-        const theme = [293.66, 440, 587.33, 659.25, 698.46, 880, 1046.5, 1174.66];
-        playTone(ctx, 73.42, 0, 3.6, "sawtooth", 0.04);
-        playTone(ctx, 146.83, 0.2, 3.4, "sine", 0.05);
-        theme.forEach((f, i) => playTone(ctx, f, i * 0.38, 0.85, "sine", 0.055));
-        break;
-      }
-      /* MASTERPIECE SONGS FOR >= 1 TRILLION */
-      case "abyssal": {
-        // Deep Abyssal Orchestral Requiem (4.8s)
-        playTone(ctx, 41.20, 0, 4.8, "sawtooth", 0.055, 36.71);
-        playTone(ctx, 82.41, 0.3, 4.4, "triangle", 0.05);
-        const notes = [164.81, 196.00, 246.94, 329.63, 311.13, 246.94, 329.63, 493.88, 659.25];
-        notes.forEach((f, i) => playTone(ctx, f, 0.4 + i * 0.44, 1.1, "sine", 0.06));
-        break;
-      }
-      case "archangel": {
-        // Cathedral Organ & Ascending Seraphim Hymn (5.0s)
-        [130.81, 196.00, 261.63, 329.63].forEach(f => playTone(ctx, f, 0, 4.8, "triangle", 0.032));
-        const hymn = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98];
-        hymn.forEach((f, i) => playTone(ctx, f, 0.3 + i * 0.46, 1.2, "sine", 0.06));
-        break;
-      }
-      case "sovereign": {
-        // Royal Imperial Victory March (5.2s)
-        playTone(ctx, 65.41, 0, 5.2, "sawtooth", 0.045);
-        const march = [261.63, 392.00, 523.25, 659.25, 587.33, 783.99, 1046.5, 987.77, 1174.66, 1567.98];
-        march.forEach((f, i) => playTone(ctx, f, 0.2 + i * 0.45, 0.9, "sawtooth", 0.032));
-        break;
-      }
-      case "eternity": {
-        // Timeless Crystalline Overture (5.4s)
-        playTone(ctx, 55, 0, 5.4, "sine", 0.06);
-        const crystal = [440, 659.25, 880, 1318.51, 1108.73, 1661.22, 1760, 2093, 2637];
-        crystal.forEach((f, i) => playTone(ctx, f, 0.25 + i * 0.5, 1.3, "sine", 0.055));
-        break;
-      }
-      case "singularity": {
-        // Gravitational Bass Drop + Supernova Synth Symphony (5.6s)
-        playTone(ctx, 110, 0, 1.4, "sawtooth", 0.06, 32.7);
-        playTone(ctx, 32.7, 1.4, 4.2, "sawtooth", 0.055);
-        const nova = [261.63, 311.13, 392.00, 523.25, 622.25, 783.99, 1046.5, 1244.5, 1567.98];
-        nova.forEach((f, i) => playTone(ctx, f, 1.3 + i * 0.42, 1.1, "triangle", 0.06));
-        break;
-      }
-      case "omega": {
-        // Final Boss Cosmic Finale Anthem (6.0s)
-        playTone(ctx, 36.71, 0, 6.0, "sawtooth", 0.06);
-        playTone(ctx, 73.42, 0.5, 5.5, "sawtooth", 0.045);
-        const finale = [293.66, 440, 587.33, 880, 1174.66, 1046.5, 1318.51, 1567.98, 1760, 2349.32];
-        finale.forEach((f, i) => playTone(ctx, f, 0.3 + i * 0.52, 1.35, "sine", 0.065));
-        break;
-      }
+      return;
     }
+
+    // 2. 1M+ TO 100T: FULL LOOPING MELODIC SONGS
+    if(info.min < 100e12){
+      const patterns = {
+        solar_pillars: { stepMs: 320, bass: [48,48,53,53,55,55,48,48], lead: [72,76,79,84,83,79,76,79], wave: "sine" },
+        constellation: { stepMs: 260, bass: [45,45,48,48,50,50,52,52], lead: [69,72,76,81,79,76,72,76], wave: "triangle" },
+        spiral_galaxy: { stepMs: 240, bass: [38,38,41,41,45,45,43,43], lead: [62,69,74,77,81,77,74,69], wave: "sawtooth" },
+        abyssal_vortex:{ stepMs: 380, bass: [28,28,31,31,33,33,27,27], lead: [52,55,59,64,63,59,55,52], wave: "sawtooth" },
+      };
+      const song = patterns[info.scene] || patterns.solar_pillars;
+      let step = 0;
+      const playStep = () => {
+        if(!state.sfx_enabled) return;
+        const b = song.bass[step % song.bass.length];
+        const l = song.lead[step % song.lead.length];
+        playNote(ctx, mtof(b), 0, song.stepMs / 900, song.wave, 0.035);
+        playNote(ctx, mtof(l), 0, song.stepMs / 850, "sine", 0.05);
+        if(step % 2 === 0) playNote(ctx, mtof(l + 12), 0.06, song.stepMs / 900, "triangle", 0.025);
+        step++;
+      };
+      playStep();
+      musicInterval = setInterval(playStep, song.stepMs);
+      return;
+    }
+
+    // 3. ABOVE 100 TRILLION (Archangel 1Qa+, Sovereign 1Qi+, Eternity 1Sx+, Singularity 1Oc+, Omega 1Dc+):
+    // DREAM THEATER INSPIRED PROGRESSIVE METAL / SYMPHONIC ROCK ANTHEMS (30+ SECONDS)
+    const dtTracks = {
+      // Archangel: "The Spirit Carries On" Inspired Emotional Rock Ballad & Guitar Solo (6/8 time)
+      seraph_wings: {
+        stepMs: 340,
+        chords: [
+          [48,55,60], [48,55,60], [48,55,60], // C major
+          [43,50,55], [43,50,55], [43,50,55], // G/B
+          [45,52,57], [45,52,57], [45,52,57], // Am
+          [41,48,53], [41,48,53], [43,50,55], // F -> G
+        ],
+        lead: [
+          72, 74, 76, 79, 76, 74,
+          71, 72, 74, 79, 74, 71,
+          69, 72, 76, 81, 79, 76,
+          77, 76, 74, 79, 83, 84
+        ],
+        leadWave: "sawtooth"
+      },
+      // Sovereign: "Pull Me Under" Inspired Dark Progressive Riff in E Minor
+      imperial_crown: {
+        stepMs: 220,
+        chords: [
+          [40,47,52], [40,47], [40,47,52], [40,47],
+          [43,50,55], [43,50], [45,52,57], [45,52],
+          [40,47,52], [40,47], [41,48,53], [41,48],
+          [38,45,50], [38,45], [40,47,52], [47,54]
+        ],
+        lead: [
+          64, 67, 71, 74, 76, 74, 71, 67,
+          67, 71, 74, 79, 81, 79, 76, 74,
+          64, 67, 71, 76, 77, 76, 72, 69,
+          66, 69, 74, 78, 76, 74, 71, 76
+        ],
+        leadWave: "sawtooth"
+      },
+      // Eternity: "Metropolis Pt. 1" Inspired Odd-Meter Virtuoso Keyboard/Guitar Unison
+      chronos_clock: {
+        stepMs: 185,
+        chords: [
+          [41,48,53], [41,48], [43,50,55], [43,50], [45,52,57],
+          [40,47,52], [40,47], [38,45,50], [38,45], [43,50,55]
+        ],
+        lead: [
+          65, 69, 72, 77, 76, 79, 81, 84, 83, 79,
+          76, 79, 83, 88, 86, 81, 77, 74, 79, 83
+        ],
+        leadWave: "triangle"
+      },
+      // Singularity: "The Count of Tuscany" Atmospheric Intro -> Heavy Prog Riff
+      black_hole: {
+        stepMs: 240,
+        chords: [
+          [37,44,49], [37,44], [40,47,52], [40,47],
+          [42,49,54], [42,49], [44,51,56], [44,51]
+        ],
+        lead: [
+          61, 64, 68, 73, 75, 76, 75, 73,
+          66, 69, 73, 78, 80, 81, 80, 76
+        ],
+        leadWave: "sawtooth"
+      },
+      // Omega: "Octavarium" Grand Symphonic Prog Finale in F Minor / F Major
+      omega_finale: {
+        stepMs: 230,
+        chords: [
+          [29,41,48], [29,41], [32,44,51], [32,44],
+          [34,46,53], [34,46], [36,48,55], [36,48],
+          [29,41,48], [29,41], [33,45,52], [33,45],
+          [34,46,53], [36,48,55], [29,41,48,53], [29,41,48,53]
+        ],
+        lead: [
+          65, 68, 72, 77, 79, 80, 79, 77,
+          70, 73, 77, 82, 84, 85, 84, 80,
+          65, 69, 72, 77, 81, 84, 86, 88,
+          89, 88, 84, 81, 89, 93, 96, 96
+        ],
+        leadWave: "sawtooth"
+      }
+    };
+
+    const dt = dtTracks[info.scene] || dtTracks.omega_finale;
+    let step = 0;
+    const playProgStep = () => {
+      if(!state.sfx_enabled) return;
+      const chord = dt.chords[step % dt.chords.length];
+      const leadNote = dt.lead[step % dt.lead.length];
+      const sec = dt.stepMs / 1000;
+
+      // Progressive Rhythm Guitar / Organ Power Chords
+      chord.forEach((midi, idx) => {
+        playNote(ctx, mtof(midi), 0, sec * 1.15, idx === 0 ? "sawtooth" : "triangle", idx === 0 ? 0.036 : 0.022);
+      });
+      // Petrucci / Rudess Singing Lead Melody + Octave Harmony
+      playNote(ctx, mtof(leadNote), 0, sec * 1.35, dt.leadWave, 0.038);
+      playNote(ctx, mtof(leadNote + 12), 0.02, sec * 1.2, "sine", 0.026);
+      step++;
+    };
+    playProgStep();
+    musicInterval = setInterval(playProgStep, dt.stepMs);
   }catch(_){}
 }
 
 /* =========================================================
-   UNLIMITED LUCK MATH (NO 50,000 CAP)
+   UNLIMITED LUCK MATH (NO CAP)
    ========================================================= */
 function cryptoRandUniform(){
   const buf = new Uint32Array(2);
   crypto.getRandomValues(buf);
-  const high = buf[0] >>> 5; // 27 bits
-  const low = buf[1] >>> 6;  // 26 bits
-  return (high * 67108864 + low) / 9007199254740992; // uniform in [0, 1)
+  const high = buf[0] >>> 5;
+  const low = buf[1] >>> 6;
+  return (high * 67108864 + low) / 9007199254740992;
 }
 
 function rollSingle(){
@@ -1721,7 +1829,6 @@ function randomPityPotion(){
   return 2 + (b[0] % 4);
 }
 
-/* Exact O(1) Mathematical Extreme-Value Distribution for Any Luck Multiplier (1 to Infinity) */
 function rollWithLuck(luckMult){
   const L = Math.max(1, Number(luckMult || 1));
   if(L <= 32){
@@ -1732,8 +1839,6 @@ function rollWithLuck(luckMult){
     }
     return best;
   }
-  // Exact max of L i.i.d. Pareto(1) random variables: F_max(x) = (1 - 1/x)^L = U
-  // => x = 1 / (1 - U^(1/L))
   const u = Math.max(cryptoRandUniform(), 1e-16);
   const oneMinusU_pow = -Math.expm1(Math.log(u) / L);
   const val = Math.floor(1 / Math.max(oneMinusU_pow, 1e-36));
@@ -1806,7 +1911,7 @@ function renderUI(){
 }
 
 /* =========================================================
-   TEXTURED POTION FLASK SVG GENERATOR & STACKING BAG
+   TEXTURED POTION FLASK SVG & UNLIMITED STACKING BAG
    ========================================================= */
 function buildPotionSVG(mult){
   const theme = POTION_THEMES[mult] || { c1: "#a855f7", c2: "#38bdf8", glow: "rgba(168,85,247,.55)" };
@@ -1825,18 +1930,14 @@ function buildPotionSVG(mult){
             <stop offset="100%" stop-color="rgba(255,255,255,0.35)"/>
           </linearGradient>
         </defs>
-        <!-- Cork Stopper -->
         <rect x="16" y="3" width="8" height="5" rx="1.5" fill="#d97706" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
-        <!-- Bottle Neck -->
         <path d="M15 8H25V13L31 20C33.5 23 34 27 33.5 31C32.8 36.5 27.5 40 20 40C12.5 40 7.2 36.5 6.5 31C6 27 6.5 23 9 20L15 13V8Z" fill="rgba(15,12,30,0.65)" stroke="url(#${uid}_glass)" stroke-width="1.5"/>
-        <!-- Glowing Textured Liquid -->
         <g class="liquid-core">
           <path d="M9.5 24C13 22.5 17 25.5 20 24C23 22.5 27 23.5 30.5 24.5C31.5 27 31.5 30 31 32C30.2 35.5 26 38 20 38C14 38 9.8 35.5 9 32C8.5 30 8.5 27 9.5 24Z" fill="url(#${uid}_liq)"/>
           <circle cx="15" cy="31" r="1.4" fill="rgba(255,255,255,0.7)"/>
           <circle cx="23" cy="28" r="1.8" fill="rgba(255,255,255,0.55)"/>
           <circle cx="20" cy="34" r="1.1" fill="rgba(255,255,255,0.65)"/>
         </g>
-        <!-- Specular Glass Rim Shine -->
         <path d="M11 21.5C9.5 24 9 27 9.5 30.5" stroke="rgba(255,255,255,0.75)" stroke-width="1.6" stroke-linecap="round"/>
         <rect x="13.5" y="7.5" width="13" height="2" rx="1" fill="rgba(255,255,255,0.55)"/>
       </svg>
@@ -1857,7 +1958,7 @@ function calculateBrewPreview(){
     if(count > 0){
       totalChosen += count;
       for(let i = 0; i < count; i++){
-        product = product * mult; // NO 50,000 CAP!
+        product = product * mult;
         parts.push(`${mult}x`);
       }
     }
@@ -2002,7 +2103,7 @@ function drinkSelectedPotions(){
   state.luck_pulls_left = POTION_PULLS;
   selectedPotions = {};
 
-  playRarityAudio(getRarityInfo(1000));
+  playRarityAudio(getRarityInfo(1000), 1000);
   saveState();
   renderUI();
   closePotionMenu();
@@ -2036,7 +2137,8 @@ function openVaultMenu(){
 
     const oddsEl = document.createElement("div");
     oddsEl.className = "gallery-odds";
-    const tag = tier.min >= 1e12 ? "COSMIC MASTERPIECE" : (tier.min >= 1e6 ? "CINEMA SONG" : "RARE SCENE");
+    const durSec = Math.round(tier.dur / 1000);
+    const tag = tier.min >= 1e12 ? `${durSec}s MOVIE MASTERPIECE` : (tier.min >= 1e6 ? `${durSec}s CINEMA SONG` : "UNIQUE SFX SCENE");
     oddsEl.textContent = `Best: 1 in ${fmt(saved.n)} · ${tag}`;
 
     meta.appendChild(nameEl);
@@ -2058,7 +2160,7 @@ function openVaultMenu(){
   if(unlockedCount === 0){
     const empty = document.createElement("div");
     empty.className = "potion-empty";
-    empty.textContent = "No cutscenes unlocked yet. Pull Rare (1 in 1,000+) or higher to unlock and rewatch its cutscene & soundtrack here!";
+    empty.textContent = "No cutscenes unlocked yet. Pull Rare (1 in 1,000+) or higher to unlock and rewatch its custom scene & soundtrack here!";
     list.appendChild(empty);
   }
 
@@ -2071,87 +2173,498 @@ function closeVaultMenu(){
 }
 
 /* =========================================================
-   SOL'S RNG MULTI-TIER CUTSCENE & PARTICLE ENGINE
+   BESPOKE CANVAS CHOREOGRAPHER: EVERY RARITY HAS ITS OWN
+   UNIQUE SCENE, GEOMETRY, CAMERA & 30s MULTI-ACT MOVIE FLOW
    ========================================================= */
-function startCosmicParticles(c1, c2, isTrillion){
-  const canvas = document.getElementById("cs-canvas");
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+function drawUniqueScene(ctx, w, h, scene, c1, c2, t, progress){
+  const cx = w / 2;
+  const cy = h / 2;
+  const minDim = Math.min(w, h);
 
-  const count = isTrillion ? 110 : 48;
-  const particles = Array.from({ length: count }, () => ({
-    x: canvas.width / 2,
-    y: canvas.height / 2,
-    angle: Math.random() * Math.PI * 2,
-    speed: (isTrillion ? 2.2 : 1.1) + Math.random() * (isTrillion ? 5.5 : 2.8),
-    radius: (isTrillion ? 1.6 : 1.1) + Math.random() * 2.6,
-    color: Math.random() > 0.45 ? c1 : c2,
-    alpha: 0.95
-  }));
+  // Subtle trailing motion blur background
+  ctx.fillStyle = "rgba(2, 1, 6, 0.24)";
+  ctx.fillRect(0, 0, w, h);
 
-  function loop(){
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for(const p of particles){
-      p.x += Math.cos(p.angle) * p.speed;
-      p.y += Math.sin(p.angle) * p.speed;
-      if(isTrillion){
-        p.angle += 0.018; // Spiral galaxy vortex
-        p.speed *= 1.006;
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  switch(scene){
+    /* 1. RARE (1K+): Floating Geometric Crystal Shards */
+    case "rare_crystals": {
+      for(let i = 0; i < 14; i++){
+        const ang = (i / 14) * Math.PI * 2 + t * 0.9;
+        const dist = 40 + progress * minDim * 0.42;
+        const x = Math.cos(ang) * dist;
+        const y = Math.sin(ang) * dist;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(ang + t * 2);
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.lineTo(8, 0);
+        ctx.lineTo(0, 14);
+        ctx.lineTo(-8, 0);
+        ctx.closePath();
+        ctx.strokeStyle = i % 2 === 0 ? c1 : c2;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
       }
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = p.alpha;
-      ctx.fill();
+      break;
     }
-    ctx.globalAlpha = 1;
-    particleRaf = requestAnimationFrame(loop);
+
+    /* 2. SUPER RARE (2.5K+): Jagged Electric Lightning Arcs */
+    case "super_lightning": {
+      for(let b = 0; b < 8; b++){
+        const baseAng = (b / 8) * Math.PI * 2 + Math.floor(t * 12) * 0.4;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        let r = 0;
+        while(r < minDim * 0.48){
+          r += 24;
+          const jitter = (Math.sin(r * 0.3 + t * 30 + b) * 0.22);
+          ctx.lineTo(Math.cos(baseAng + jitter) * r, Math.sin(baseAng + jitter) * r);
+        }
+        ctx.strokeStyle = b % 2 === 0 ? c1 : "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      break;
+    }
+
+    /* 3. EPIC (5K+): Rotating Arcane Magic Rune Circles & Hexagrams */
+    case "epic_runes": {
+      [90, 145, 200].forEach((rad, idx) => {
+        ctx.save();
+        ctx.rotate(t * (idx % 2 === 0 ? 1.1 : -0.8));
+        ctx.beginPath();
+        ctx.arc(0, 0, rad, 0, Math.PI * 2);
+        ctx.strokeStyle = idx === 1 ? c2 : c1;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([12, 8]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Inscribed polygon
+        const sides = idx + 5;
+        ctx.beginPath();
+        for(let s = 0; s <= sides; s++){
+          const a = (s / sides) * Math.PI * 2;
+          const px = Math.cos(a) * rad;
+          const py = Math.sin(a) * rad;
+          s === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = "rgba(192, 132, 252, 0.55)";
+        ctx.stroke();
+        ctx.restore();
+      });
+      break;
+    }
+
+    /* 4. LEGENDARY (10K+): Slashing Golden Energy Blades */
+    case "legend_blades": {
+      for(let i = 0; i < 10; i++){
+        const ang = (i / 10) * Math.PI * 2 + t * 1.6;
+        ctx.save();
+        ctx.rotate(ang);
+        const grad = ctx.createLinearGradient(20, 0, minDim * 0.48, 0);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.5, c1);
+        grad.addColorStop(1, "transparent");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(20, 0);
+        ctx.lineTo(minDim * 0.48, -6);
+        ctx.lineTo(minDim * 0.48, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      break;
+    }
+
+    /* 5. MYTHIC (25K+): Blooming Crimson Rose Lotus Petals */
+    case "mythic_petals": {
+      for(let layer = 1; layer <= 3; layer++){
+        const count = layer * 6;
+        ctx.save();
+        ctx.rotate(t * (layer % 2 === 0 ? -0.7 : 0.7));
+        for(let i = 0; i < count; i++){
+          ctx.rotate((Math.PI * 2) / count);
+          ctx.beginPath();
+          ctx.ellipse(layer * 42, 0, 26, 10, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = layer === 2 ? "#ffffff" : c1;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      break;
+    }
+
+    /* 6. EXOTIC (100K+): Refracting Dimensional Kaleidoscope Prisms */
+    case "exotic_prism": {
+      for(let i = 0; i < 12; i++){
+        ctx.save();
+        ctx.rotate((i / 12) * Math.PI * 2 + Math.sin(t * 2) * 0.6);
+        const size = 50 + Math.sin(t * 3 + i) * 35 + progress * 90;
+        ctx.strokeStyle = i % 2 === 0 ? c1 : c2;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-size / 2, -size / 2, size, size);
+        ctx.restore();
+      }
+      break;
+    }
+
+    /* 7. CELESTIAL (250K+): Ascending Heaven Halos & Starlight Orbs */
+    case "celestial_halo": {
+      for(let i = 0; i < 5; i++){
+        const yOff = ((t * 90 + i * 70) % 340) - 170;
+        const rad = 110 - Math.abs(yOff) * 0.4;
+        ctx.beginPath();
+        ctx.ellipse(0, yOff, Math.max(10, rad), Math.max(4, rad * 0.28), 0, 0, Math.PI * 2);
+        ctx.strokeStyle = i % 2 === 0 ? c1 : "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      break;
+    }
+
+    /* 8. DIVINE (1M+): Ascending Solar Pillars of Light (6.5s) */
+    case "solar_pillars": {
+      for(let i = -5; i <= 5; i++){
+        const x = i * 34 + Math.sin(t * 1.5 + i) * 8;
+        const beamW = 10 + Math.sin(t * 3 + i) * 5;
+        const grad = ctx.createLinearGradient(0, h / 2, 0, -h / 2);
+        grad.addColorStop(0, "transparent");
+        grad.addColorStop(0.5, i % 2 === 0 ? c1 : c2);
+        grad.addColorStop(1, "#ffffff");
+        ctx.fillStyle = grad;
+        ctx.globalAlpha = 0.32;
+        ctx.fillRect(x - beamW / 2, -h / 2, beamW, h);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+
+    /* 9. ASTRAL (10M+): Connected Star Constellation Web (7.5s) */
+    case "constellation": {
+      const pts = [];
+      for(let i = 0; i < 18; i++){
+        const a = (i / 18) * Math.PI * 2 + t * 0.35;
+        const r = 65 + Math.sin(i * 2.1 + t) * 75;
+        pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+      }
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      ctx.lineWidth = 1.3;
+      for(let i = 0; i < pts.length; i++){
+        const p1 = pts[i];
+        const p2 = pts[(i + 3) % pts.length];
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+        ctx.fillStyle = i % 2 === 0 ? "#ffffff" : c2;
+        ctx.beginPath();
+        ctx.arc(p1.x, p1.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    }
+
+    /* 10. GALACTIC (1B+): Rotating Multi-Arm Spiral Galaxy (9s) */
+    case "spiral_galaxy": {
+      const arms = 4;
+      for(let arm = 0; arm < arms; arm++){
+        const base = (arm / arms) * Math.PI * 2 + t * 0.8;
+        for(let s = 1; s < 45; s++){
+          const r = s * 4.5;
+          const ang = base + s * 0.14;
+          ctx.fillStyle = s % 2 === 0 ? c1 : c2;
+          ctx.beginPath();
+          ctx.arc(Math.cos(ang) * r, Math.sin(ang) * r, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      break;
+    }
+
+    /* =================================================================
+       30+ SECOND MOVIE MASTERPIECES (1 TRILLION TO 777 DECILLION)
+       ================================================================= */
+
+    /* 11. ABYSSAL (1T+ · 30s Movie): Deep Ocean Leviathan Whirlpool & Sonar */
+    case "abyssal_vortex": {
+      const intensity = Math.min(1, progress * 1.4);
+      for(let ring = 1; ring <= 14; ring++){
+        const r = ring * 18 + Math.sin(t * 2 - ring) * 6;
+        ctx.save();
+        ctx.rotate(t * (0.4 + ring * 0.04) * (ring % 2 === 0 ? 1 : -1));
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 1.45);
+        ctx.strokeStyle = ring % 3 === 0 ? c2 : c1;
+        ctx.lineWidth = 2.4 * intensity;
+        ctx.stroke();
+        ctx.restore();
+      }
+      // Rising abyssal bubbles / particles
+      for(let i = 0; i < 36; i++){
+        const ang = i * 1.7 + t * 0.6;
+        const rad = ((t * 65 + i * 23) % (minDim * 0.55));
+        ctx.fillStyle = i % 2 === 0 ? c1 : "#ffffff";
+        ctx.beginPath();
+        ctx.arc(Math.cos(ang) * rad, Math.sin(ang) * rad, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    }
+
+    /* 12. ARCHANGEL (1Qa+ · 32s Movie): Six-Winged Seraphic Cathedral Light */
+    case "seraph_wings": {
+      // Cathedral light shafts
+      for(let r = 0; r < 12; r++){
+        const a = (r / 12) * Math.PI * 2 + t * 0.25;
+        ctx.save();
+        ctx.rotate(a);
+        const grad = ctx.createLinearGradient(0, 0, minDim * 0.55, 0);
+        grad.addColorStop(0, "rgba(254, 240, 138, 0.55)");
+        grad.addColorStop(1, "transparent");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(minDim * 0.55, -14);
+        ctx.lineTo(minDim * 0.55, 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      // 3 Pairs of Animated Seraphic Golden Wings
+      for(let pair = 0; pair < 3; pair++){
+        const flap = Math.sin(t * 2.2 - pair * 0.5) * 0.28;
+        const baseAngle = (pair - 1) * 0.48;
+        [-1, 1].forEach(side => {
+          ctx.save();
+          ctx.scale(side, 1);
+          ctx.rotate(baseAngle + flap);
+          for(let feather = 0; feather < 7; feather++){
+            const len = 85 + feather * 16;
+            const spread = feather * 0.11;
+            ctx.beginPath();
+            ctx.moveTo(14, 0);
+            ctx.quadraticCurveTo(len * 0.5, -28 + feather * 6, Math.cos(spread) * len, Math.sin(spread) * len);
+            ctx.strokeStyle = feather % 2 === 0 ? "#ffffff" : c1;
+            ctx.lineWidth = 2.6;
+            ctx.stroke();
+          }
+          ctx.restore();
+        });
+      }
+      // Radiant Seraph Halo
+      ctx.beginPath();
+      ctx.arc(0, -68, 28 + Math.sin(t * 3) * 3, 0, Math.PI * 2);
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      break;
+    }
+
+    /* 13. SOVEREIGN (1Qi+ · 32s Movie): Imperial Crown & Star-Forged Scepters */
+    case "imperial_crown": {
+      // Rotating royal crest
+      ctx.save();
+      ctx.rotate(t * 0.4);
+      for(let i = 0; i < 16; i++){
+        ctx.rotate(Math.PI / 8);
+        ctx.beginPath();
+        ctx.moveTo(60, 0);
+        ctx.lineTo(175 + Math.sin(t * 4 + i) * 18, 0);
+        ctx.strokeStyle = i % 2 === 0 ? c2 : c1;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+      ctx.restore();
+      // Floating Imperial Crown Silhouette
+      const bob = Math.sin(t * 2.5) * 8;
+      ctx.save();
+      ctx.translate(0, bob);
+      ctx.beginPath();
+      ctx.moveTo(-65, 25);
+      ctx.lineTo(-78, -32);
+      ctx.lineTo(-32, -4);
+      ctx.lineTo(0, -52);
+      ctx.lineTo(32, -4);
+      ctx.lineTo(78, -32);
+      ctx.lineTo(65, 25);
+      ctx.closePath();
+      ctx.strokeStyle = c2;
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+      ctx.fillStyle = "rgba(244, 63, 94, 0.25)";
+      ctx.fill();
+      ctx.restore();
+      break;
+    }
+
+    /* 14. ETERNITY (1Sx+ · 33s Movie): Grand Celestial Clockwork & Roman Astrolabe */
+    case "chronos_clock": {
+      [75, 130, 185].forEach((rad, idx) => {
+        ctx.save();
+        ctx.rotate(t * (idx === 1 ? -0.9 : 0.55));
+        ctx.beginPath();
+        ctx.arc(0, 0, rad, 0, Math.PI * 2);
+        ctx.strokeStyle = idx % 2 === 0 ? c1 : c2;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        // Clock tick markers
+        for(let m = 0; m < 12; m++){
+          const a = (m / 12) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * (rad - 8), Math.sin(a) * (rad - 8));
+          ctx.lineTo(Math.cos(a) * (rad + 8), Math.sin(a) * (rad + 8));
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+      // Sweeping Time Hands
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(t * 2.4) * 120, Math.sin(t * 2.4) * 120);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(t * 0.4) * 80, Math.sin(t * 0.4) * 80);
+      ctx.stroke();
+      break;
+    }
+
+    /* 15. SINGULARITY (1Oc+ · 34s Movie): Supermassive Black Hole & Accretion Disk */
+    case "black_hole": {
+      // Warped Accretion Disk
+      for(let i = 0; i < 18; i++){
+        const radX = 55 + i * 9;
+        const radY = 18 + i * 3.2;
+        ctx.save();
+        ctx.rotate(-0.32 + Math.sin(t + i * 0.2) * 0.05);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, radX, radY, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = i % 2 === 0 ? c1 : c2;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+      // Relativistic Polar Jets
+      const jetGrad = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+      jetGrad.addColorStop(0, "transparent");
+      jetGrad.addColorStop(0.5, "#ffffff");
+      jetGrad.addColorStop(1, "transparent");
+      ctx.fillStyle = jetGrad;
+      ctx.fillRect(-4, -h / 2, 8, h);
+
+      // Event Horizon Void Core
+      ctx.beginPath();
+      ctx.arc(0, 0, 44, 0, Math.PI * 2);
+      ctx.fillStyle = "#000000";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+      break;
+    }
+
+    /* 16. OMEGA (1Dc - 777Dc · 36s Movie): Hyper-Dimensional Tesseract & Cosmic Big Bang */
+    case "omega_finale": {
+      // Multi-dimensional rotating hyper-polygons + supernova shockwaves
+      for(let k = 1; k <= 6; k++){
+        const rad = 35 + k * 28 + Math.sin(t * 3 + k) * 10;
+        ctx.save();
+        ctx.rotate(t * (k % 2 === 0 ? 1.2 : -1.2));
+        const hue = (t * 90 + k * 55) % 360;
+        ctx.strokeStyle = `hsl(${hue}, 95%, 65%)`;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        const verts = k + 2;
+        for(let v = 0; v <= verts; v++){
+          const a = (v / verts) * Math.PI * 2;
+          const x = Math.cos(a) * rad;
+          const y = Math.sin(a) * rad;
+          v === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+      // Cosmic Starburst Particles
+      for(let p = 0; p < 48; p++){
+        const a = p * 2.39996 + t * 0.7;
+        const r = ((t * 140 + p * 17) % (minDim * 0.58));
+        const hue = (t * 140 + p * 12) % 360;
+        ctx.fillStyle = `hsl(${hue}, 100%, 72%)`;
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * r, Math.sin(a) * r, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    }
   }
-  if(particleRaf) cancelAnimationFrame(particleRaf);
-  particleRaf = requestAnimationFrame(loop);
+
+  ctx.restore();
 }
 
-function stopCosmicParticles(){
-  if(particleRaf){
-    cancelAnimationFrame(particleRaf);
-    particleRaf = null;
+function dismissCutscene(){
+  if(csRaf){
+    cancelAnimationFrame(csRaf);
+    csRaf = null;
   }
+  const cs = document.getElementById("cutscene");
+  cs.classList.remove("show", "cinema-bars", "movie-bars", "flash-trigger", "shake-heavy");
+  document.getElementById("cs-act-badge").classList.remove("vis");
+  document.getElementById("cs-quote").classList.remove("vis");
+  document.getElementById("cs-title-block").classList.remove("vis");
+  document.getElementById("cs-progress-fill").style.width = "0%";
+
   const canvas = document.getElementById("cs-canvas");
   if(canvas){
     const ctx = canvas.getContext("2d");
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
-}
-
-function dismissCutscene(){
-  if(csTimer){
-    clearTimeout(csTimer);
-    csTimer = null;
-  }
-  const cs = document.getElementById("cutscene");
-  cs.classList.remove("show", "cinema-bars", "trillion-bars", "flash-trigger", "shake-heavy");
-  stopCosmicParticles();
   stopCurrentAudio();
 }
 
 function playRareCutscene(entry, isReplay = false){
   const info = getRarityInfo(entry.n);
+  if(info.scene === "none") return;
+
+  if(csRaf){
+    cancelAnimationFrame(csRaf);
+    csRaf = null;
+  }
+
   const cs = document.getElementById("cutscene");
+  const canvas = document.getElementById("cs-canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const actBadge = document.getElementById("cs-act-badge");
+  const quoteEl = document.getElementById("cs-quote");
+  const titleBlock = document.getElementById("cs-title-block");
   const lbl = document.getElementById("cs-label");
   const sub = document.getElementById("cs-sub");
-  const quoteEl = document.getElementById("cs-quote");
+  const trackCredit = document.getElementById("cs-track-credit");
+  const progressFill = document.getElementById("cs-progress-fill");
 
-  if(csTimer) clearTimeout(csTimer);
-  cs.classList.remove("show", "cinema-bars", "trillion-bars", "flash-trigger", "shake-heavy");
+  cs.classList.remove("show", "cinema-bars", "movie-bars", "flash-trigger", "shake-heavy");
+  actBadge.classList.remove("vis");
+  quoteEl.classList.remove("vis");
+  titleBlock.classList.remove("vis");
 
   cs.style.setProperty("--c", info.c1);
   cs.style.setProperty("--c2", info.c2);
 
-  quoteEl.textContent = info.quote || "";
   lbl.className = "cs-label " + tierClass(entry.tier);
   lbl.textContent = entry.tier;
   sub.textContent = `1 in ${fmt(entry.n)}  (${entry.xy} × 10^${entry.z})`;
+  trackCredit.textContent = info.trackLabel || "";
 
   void cs.offsetWidth;
   cs.classList.add("show");
@@ -2159,23 +2672,72 @@ function playRareCutscene(entry, isReplay = false){
   const isMillionPlus = entry.n >= 1e6;
   const isTrillionPlus = entry.n >= 1e12;
 
-  if(isMillionPlus){
-    cs.classList.add("cinema-bars", "flash-trigger");
-    startCosmicParticles(info.c1, info.c2, isTrillionPlus);
+  if(isMillionPlus) cs.classList.add("cinema-bars", "flash-trigger");
+  if(isTrillionPlus) cs.classList.add("movie-bars", "shake-heavy");
+
+  const totalDur = (!isReplay && state.fast_mode) ? 900 : info.dur;
+  playRarityAudio(info, totalDur);
+
+  const startTime = performance.now();
+  let lastActIdx = -1;
+
+  // For rarities under 1M, reveal title right away alongside their unique SFX & scene
+  if(info.acts.length === 0){
+    actBadge.textContent = "RARE DISCOVERY";
+    actBadge.classList.add("vis");
+    quoteEl.textContent = "";
+    titleBlock.classList.add("vis");
   }
-  if(isTrillionPlus){
-    cs.classList.add("trillion-bars", "shake-heavy");
+
+  function frame(now){
+    const elapsed = now - startTime;
+    const progress = Math.min(1, elapsed / totalDur);
+    const t = elapsed / 1000;
+
+    progressFill.style.width = `${(progress * 100).toFixed(1)}%`;
+    drawUniqueScene(ctx, canvas.width, canvas.height, info.scene, info.c1, info.c2, t, progress);
+
+    // Multi-Act Movie Script Progression for 1M+ and 30s+ 1T+ Masterpieces
+    if(info.acts.length > 0){
+      let actIdx = 0;
+      for(let i = 0; i < info.acts.length; i++){
+        if(progress >= info.acts[i].t) actIdx = i;
+      }
+      if(actIdx !== lastActIdx){
+        lastActIdx = actIdx;
+        const act = info.acts[actIdx];
+        actBadge.classList.remove("vis");
+        quoteEl.classList.remove("vis");
+
+        setTimeout(() => {
+          actBadge.textContent = act.badge;
+          actBadge.classList.add("vis");
+          if(act.quote){
+            quoteEl.textContent = `"${act.quote}"`;
+            quoteEl.classList.add("vis");
+          }else{
+            quoteEl.textContent = "";
+          }
+          // Reveal the grand title card on the final act!
+          if(actIdx === info.acts.length - 1){
+            cs.classList.remove("flash-trigger", "shake-heavy");
+            void cs.offsetWidth;
+            cs.classList.add("flash-trigger");
+            if(isTrillionPlus) cs.classList.add("shake-heavy");
+            titleBlock.classList.add("vis");
+          }
+        }, 120);
+      }
+    }
+
+    if(progress < 1){
+      csRaf = requestAnimationFrame(frame);
+    }else{
+      dismissCutscene();
+    }
   }
 
-  playRarityAudio(info);
-
-  const dur = (!isReplay && state.fast_mode)
-    ? 850
-    : (isTrillionPlus ? 5600 : (isMillionPlus ? 3400 : 1650));
-
-  csTimer = setTimeout(() => {
-    dismissCutscene();
-  }, dur);
+  csRaf = requestAnimationFrame(frame);
 }
 
 function triggerUncommonEdgeGlow(){
@@ -2245,7 +2807,7 @@ function showResult(entry, playAudio = true){
     triggerUncommonEdgeGlow();
   }
   if(playAudio && entry.n < 1000){
-    playRarityAudio(info);
+    playRarityAudio(info, 500);
   }
 }
 
@@ -2380,7 +2942,6 @@ function computeRoll(){
     pity_potion: pityPotion
   };
 
-  // Unlock Cutscene in Vault if Rare (1,000+) or higher
   if(rolled >= 1000){
     const existing = state.unlocked_cutscenes[info.name];
     if(!existing || rolled > existing.n){

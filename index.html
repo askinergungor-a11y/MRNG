@@ -114,6 +114,180 @@ html,body{
   100%{transform:translate3d(-50px,55px,0) scale(.94);}
 }
 
+/* Sol's RNG Biome / Background Themes */
+body[data-theme="starfall"] .ambient-bg{background:radial-gradient(circle at 50% 20%, #0f1b4c 0%, #05081a 68%, #02030a 100%);}
+body[data-theme="starfall"] .spot-purple-1{background:radial-gradient(circle, #38bdf8 0%, transparent 72%);}
+body[data-theme="starfall"] .spot-green-1{background:radial-gradient(circle, #818cf8 0%, transparent 72%);}
+body[data-theme="starfall"] .spot-purple-2{background:radial-gradient(circle, #6366f1 0%, transparent 72%);}
+body[data-theme="starfall"] .spot-green-2{background:radial-gradient(circle, #e0f2fe 0%, transparent 72%);}
+
+body[data-theme="hell"] .ambient-bg{background:radial-gradient(circle at 50% 24%, #380909 0%, #140305 65%, #070102 100%);}
+body[data-theme="hell"] .spot-purple-1{background:radial-gradient(circle, #ef4444 0%, transparent 72%);}
+body[data-theme="hell"] .spot-green-1{background:radial-gradient(circle, #f97316 0%, transparent 72%);}
+body[data-theme="hell"] .spot-purple-2{background:radial-gradient(circle, #b91c1c 0%, transparent 72%);}
+body[data-theme="hell"] .spot-green-2{background:radial-gradient(circle, #facc15 0%, transparent 72%);}
+
+body[data-theme="corruption"] .ambient-bg{background:radial-gradient(circle at 50% 24%, #2c093b 0%, #0e0418 65%, #040108 100%);}
+body[data-theme="corruption"] .spot-purple-1{background:radial-gradient(circle, #d946ef 0%, transparent 72%);}
+body[data-theme="corruption"] .spot-green-1{background:radial-gradient(circle, #7e22ce 0%, transparent 72%);}
+body[data-theme="corruption"] .spot-purple-2{background:radial-gradient(circle, #f43f5e 0%, transparent 72%);}
+body[data-theme="corruption"] .spot-green-2{background:radial-gradient(circle, #a855f7 0%, transparent 72%);}
+
+body[data-theme="glitched"] .ambient-bg{background:radial-gradient(circle at 50% 24%, #06252c 0%, #050a14 65%, #020308 100%);}
+body[data-theme="glitched"] .spot-purple-1{background:radial-gradient(circle, #00f5d4 0%, transparent 72%);}
+body[data-theme="glitched"] .spot-green-1{background:radial-gradient(circle, #ff006e 0%, transparent 72%);}
+body[data-theme="glitched"] .spot-purple-2{background:radial-gradient(circle, #38bdf8 0%, transparent 72%);}
+body[data-theme="glitched"] .spot-green-2{background:radial-gradient(circle, #22c55e 0%, transparent 72%);}
+
+body[data-theme="void"] .ambient-bg{background:radial-gradient(circle at 50% 24%, #181826 0%, #06060b 65%, #010103 100%);}
+body[data-theme="void"] .spot-purple-1{background:radial-gradient(circle, #94a3b8 0%, transparent 72%);opacity:.34;}
+body[data-theme="void"] .spot-green-1{background:radial-gradient(circle, #6366f1 0%, transparent 72%);opacity:.36;}
+body[data-theme="void"] .spot-purple-2{background:radial-gradient(circle, #475569 0%, transparent 72%);opacity:.32;}
+body[data-theme="void"] .spot-green-2{background:radial-gradient(circle, #e2e8f0 0%, transparent 72%);opacity:.25;}
+
+/* Coin Pill & Equipped Aura Chip */
+.topbar-right{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.coin-pill{
+  font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:999px;
+  background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.45);
+  color:#fef08a;font-variant-numeric:tabular-nums;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+}
+.equipped-aura-bar{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.10);font-size:10px;color:var(--dim);
+  flex-shrink:0;z-index:2;
+}
+.equipped-aura-name{font-weight:900;font-size:11px;letter-spacing:.4px;text-transform:uppercase;}
+
+/* Live Stage Aura & Impact Particle Canvas */
+#stage-fx{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;opacity:.9;
+}
+.stage > *:not(#stage-fx){position:relative;z-index:2;}
+
+/* Enhanced Reel Suspense Glow & High-Speed Motion Blur */
+.case-box{transition:box-shadow .28s ease, border-color .28s ease;}
+.case-box.rare-suspense{
+  border-color:var(--susp-c, #38bdf8);
+  box-shadow:
+    inset 0 0 28px var(--susp-c, rgba(56,189,248,.45)),
+    0 0 26px var(--susp-c, rgba(56,189,248,.65));
+  animation:suspensePulse .34s ease-in-out infinite alternate;
+}
+@keyframes suspensePulse{
+  0%{transform:scale(1);}
+  100%{transform:scale(1.016);}
+}
+.case-track.fast-blur .case-tile{
+  filter:blur(1.2px) brightness(1.08);
+}
+.case-marker.laser-hot{
+  width:3px;
+  background:linear-gradient(180deg, var(--susp-c, #ffffff), #ffffff, var(--susp-c, #ffffff));
+  box-shadow:0 0 22px var(--susp-c, #ffffff), 0 0 10px #ffffff;
+}
+
+/* Roll Button Animated Sheen & Auto-Roll Button */
+.btn-roll{
+  position:relative;overflow:hidden;
+}
+.btn-roll::after{
+  content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;
+  background:linear-gradient(110deg, transparent 20%, rgba(255,255,255,.28) 50%, transparent 80%);
+  animation:btnSheen 3.8s ease-in-out infinite;pointer-events:none;
+}
+@keyframes btnSheen{
+  0%,65%{left:-120%;}
+  100%{left:140%;}
+}
+.btn-auto{
+  background:linear-gradient(155deg, rgba(255,255,255,.12) 0%, var(--glass-elevated) 100%);
+  backdrop-filter:blur(28px) saturate(185%);
+  -webkit-backdrop-filter:blur(28px) saturate(185%);
+  border:1px solid var(--glass-border);
+  box-shadow:inset 0 1px 0 var(--glass-rim), 0 10px 24px rgba(0,0,0,.38);
+  color:var(--dim);
+  border-radius:21px;
+  padding:0 11px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  cursor:pointer;min-width:62px;flex-shrink:0;
+  transition:transform .16s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease;
+}
+.btn-auto:active{transform:scale(.94);}
+.btn-auto.active{
+  border-color:rgba(74,222,128,.8);color:#bbf7d0;
+  background:rgba(16,185,129,.22);
+  box-shadow:inset 0 1px 0 var(--glass-rim), 0 0 20px rgba(74,222,128,.35);
+}
+.btn-auto span:first-child{font-size:11px;font-weight:900;letter-spacing:.4px;}
+.btn-auto span:last-child{font-size:9px;font-weight:700;opacity:.85;}
+
+/* Menu Segmented Tabs & Cards */
+.menu-tabs{
+  display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:5px;
+  background:rgba(0,0,0,.28);padding:4px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.10);
+}
+.menu-tab{
+  background:transparent;border:none;color:var(--dim);border-radius:10px;
+  padding:7px 2px;font-size:9.5px;font-weight:800;letter-spacing:.3px;
+  cursor:pointer;transition:background .2s ease, color .2s ease;
+}
+.menu-tab.active{
+  background:linear-gradient(135deg, rgba(168,85,247,.55), rgba(16,185,129,.45));
+  color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.menu-body{
+  display:flex;flex-direction:column;gap:8px;overflow-y:auto;
+  max-height:54vh;padding-right:2px;scrollbar-width:none;
+}
+.menu-body::-webkit-scrollbar{display:none;}
+.shop-card{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);
+  border-radius:16px;padding:10px 12px;
+}
+.shop-card.equipped{
+  border-color:rgba(74,222,128,.7);background:rgba(16,185,129,.12);
+}
+.shop-meta{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.shop-title{font-size:13px;font-weight:900;color:#fff;}
+.shop-desc{font-size:10.5px;color:var(--dim);line-height:1.3;}
+.btn-buy{
+  background:linear-gradient(135deg, rgba(250,204,21,.28), rgba(249,115,22,.34));
+  border:1px solid rgba(250,204,21,.55);color:#fef08a;border-radius:12px;
+  padding:7px 11px;font-size:10.5px;font-weight:900;cursor:pointer;
+  white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;
+}
+.btn-buy:active{transform:scale(.93);}
+.btn-buy:disabled{opacity:.38;pointer-events:none;}
+.btn-buy.owned{
+  background:rgba(74,222,128,.2);border-color:rgba(74,222,128,.6);color:#bbf7d0;
+}
+.theme-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px;}
+.theme-card{
+  border-radius:16px;padding:11px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.06);cursor:pointer;display:flex;flex-direction:column;gap:4px;
+  text-align:left;transition:transform .16s ease, border-color .2s ease;
+}
+.theme-card:active{transform:scale(.96);}
+.theme-card.active{border-color:#4ade80;box-shadow:0 0 18px rgba(74,222,128,.28);}
+.theme-swatch{height:10px;border-radius:999px;width:100%;}
+.theme-name{font-size:12px;font-weight:900;color:#fff;margin-top:2px;}
+.theme-sub{font-size:9.5px;color:var(--dim);}
+.menu-footer-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:8px;border-top:1px solid rgba(255,255,255,.12);
+}
+.btn-danger-sm{
+  background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.45);
+  color:#fca5a5;border-radius:10px;padding:6px 12px;font-size:10px;font-weight:800;cursor:pointer;
+}
+.btn-danger-sm:active{transform:scale(.94);}
+
 /* Uncommon Light-Green Edge Glow */
 .edge-flash{
   position:fixed;
@@ -1226,6 +1400,33 @@ html,body{
 .t-Error404{font-family:"Chakra Petch",sans-serif;color:#ffffff;animation:rgbSplit 0.85s infinite;}
 .t-HollowGod{font-family:"Bungee Shade",cursive;color:#f8fafc;text-shadow:0 0 18px #7c3aed, 0 0 36px #e2e8f0;animation:voidBreathe 2.4s ease-in-out infinite;}
 .t-Hellgate{font-family:"Righteous",cursive;background:linear-gradient(90deg,#ffd700,#ff1e00,#7f1d1d,#ffd700);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:shimmer 1.2s linear infinite, hellPulse 1.2s ease-in-out infinite;}
+/* 25 Lightweight Gap-Filler Rarities (0 to 1 Trillion) */
+.t-Natural{color:#cbd5e1;}
+.t-Polished{color:#a3e635;}
+.t-Glimmer{color:#86efac;}
+.t-Spark{color:#34d399;text-shadow:0 0 8px rgba(52,211,153,.45);}
+.t-Crystal{color:#7dd3fc;text-shadow:0 0 9px rgba(125,211,252,.45);}
+.t-Cobalt{color:#60a5fa;text-shadow:0 0 9px rgba(96,165,250,.45);}
+.t-Violet{color:#a78bfa;text-shadow:0 0 10px rgba(167,139,250,.5);}
+.t-Gilded{color:#fde047;text-shadow:0 0 10px rgba(253,224,71,.5);}
+.t-Scarlet{color:#f87171;text-shadow:0 0 10px rgba(248,113,113,.5);}
+.t-Prismatic{color:#f0abfc;text-shadow:0 0 10px rgba(240,171,252,.5);}
+.t-Radiant{color:#bae6fd;text-shadow:0 0 10px rgba(186,230,253,.55);}
+.t-Solaris{color:#fcd34d;text-shadow:0 0 11px rgba(252,211,77,.55);}
+.t-Aurelia{color:#fbbf24;text-shadow:0 0 11px rgba(251,191,36,.55);}
+.t-Nebula{color:#818cf8;text-shadow:0 0 11px rgba(129,140,248,.55);}
+.t-Stardust{color:#c4b5fd;text-shadow:0 0 11px rgba(196,181,253,.55);}
+.t-Comet{color:#67e8f9;text-shadow:0 0 11px rgba(103,232,249,.55);}
+.t-Nova{color:#f472b6;text-shadow:0 0 12px rgba(244,114,182,.6);}
+.t-Quasar{color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,.6);}
+.t-Pulsar{color:#a855f7;text-shadow:0 0 12px rgba(168,85,247,.6);}
+.t-Supernova{color:#fb923c;text-shadow:0 0 12px rgba(251,146,60,.6);}
+.t-Hypernova{color:#f43f5e;text-shadow:0 0 12px rgba(244,63,94,.6);}
+.t-Zenith{color:#fef08a;text-shadow:0 0 12px rgba(254,240,138,.6);}
+.t-Apex{color:#2dd4bf;text-shadow:0 0 12px rgba(45,212,191,.6);}
+.t-Paragon{color:#e879f9;text-shadow:0 0 12px rgba(232,121,249,.6);}
+.t-Vanguard{color:#60a5fa;text-shadow:0 0 12px rgba(96,165,250,.65);}
+
 .t-RealityCrash{font-family:"Space Grotesk",sans-serif;background:linear-gradient(90deg,#00ffff,#ff00ff,#ffffff,#ff0055,#00ffff);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:shimmer .75s linear infinite, glitchSkew 1.2s infinite;}
 
 </style>
@@ -1244,14 +1445,17 @@ html,body{
   <div class="topbar glass">
     <div class="topbar-row">
       <span class="brand">Mekmek</span>
-      <span id="tenth-badge" class="badge-10th">10th in 10</span>
+      <div class="topbar-right">
+        <span id="coin-badge" class="coin-pill">0 C</span>
+        <span id="tenth-badge" class="badge-10th">10th in 10</span>
+      </div>
     </div>
     <div class="icon-btns">
       <button id="btn-sfx" class="icon-btn active" onclick="toggleSfx()">SFX</button>
       <button id="btn-anim" class="icon-btn active" onclick="toggleAnim()">ANIM</button>
       <button id="btn-fast" class="icon-btn" onclick="toggleFast()">SPAM</button>
       <button class="icon-btn vault-btn" onclick="openVaultMenu()">VAULT</button>
-      <button class="icon-btn" onclick="resetData()">RESET</button>
+      <button class="icon-btn vault-btn" onclick="openMainMenu('shop')">MENU</button>
     </div>
   </div>
 
@@ -1271,8 +1475,13 @@ html,body{
   </div>
 
   <div class="stage glass" id="stage">
+    <canvas id="stage-fx"></canvas>
+    <div class="equipped-aura-bar">
+      <span id="biome-label">Biome: Mekmek Neon</span>
+      <span id="equipped-aura-lbl" class="equipped-aura-name t-Common">No Aura</span>
+    </div>
     <div class="case-box" id="case-box">
-      <div class="case-marker"></div>
+      <div class="case-marker" id="case-marker"></div>
       <div class="case-track" id="case-track"></div>
     </div>
 
@@ -1295,6 +1504,10 @@ html,body{
       <span id="pot-sub">0 IN BAG</span>
     </button>
     <button id="btn-roll" class="btn-roll" onclick="triggerRoll()">ROLL</button>
+    <button id="btn-auto" class="btn-auto" onclick="toggleAutoRoll()">
+      <span>AUTO</span>
+      <span id="auto-sub">OFF</span>
+    </button>
   </div>
 
   <!-- Potions Inventory & Stacking Menu -->
@@ -1339,6 +1552,34 @@ html,body{
       <div id="vault-list" class="potion-list"></div>
     </div>
   </div>
+
+  <!-- Production Hub Menu: Potion Shop, Gear, Themes, Auras, Quests -->
+  <div id="menu-modal" class="modal-backdrop" onclick="if(event.target===this) closeMainMenu()">
+    <div class="potion-sheet">
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-title">Mekmek Hub</div>
+          <div id="menu-coins-sub" class="sheet-sub">Coins: 0 · Index: 0/68</div>
+        </div>
+        <button class="sheet-close" onclick="closeMainMenu()">DONE</button>
+      </div>
+
+      <div class="menu-tabs">
+        <button class="menu-tab active" data-tab="shop" onclick="switchMenuTab('shop')">SHOP</button>
+        <button class="menu-tab" data-tab="gear" onclick="switchMenuTab('gear')">GEAR</button>
+        <button class="menu-tab" data-tab="themes" onclick="switchMenuTab('themes')">BIOME</button>
+        <button class="menu-tab" data-tab="auras" onclick="switchMenuTab('auras')">AURAS</button>
+        <button class="menu-tab" data-tab="quests" onclick="switchMenuTab('quests')">QUESTS</button>
+      </div>
+
+      <div id="menu-body" class="menu-body"></div>
+
+      <div class="menu-footer-row">
+        <span id="menu-passive-lbl" class="sheet-sub">Passive: 1x Luck</span>
+        <button class="btn-danger-sm" onclick="resetData()">RESET</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Sol's RNG Multi-Act Cinematic Cutscene Overlay -->
@@ -1373,9 +1614,9 @@ const POTION_PULLS = 10;
 const TILE_W = 94;
 const TILE_GAP = 8;
 const TILE_STEP = TILE_W + TILE_GAP;
-const WIN_INDEX = 44;
-const TOTAL_TILES = 52;
-const MAX_ROLL_CAP = 777e33; // 777 Decillion
+const WIN_INDEX = 54;
+const TOTAL_TILES = 64;
+const MAX_ROLL_CAP = 777e63; // 777 Vigintillion
 
 const RARITY_TIERS = [
   {
@@ -1475,7 +1716,7 @@ const RARITY_TIERS = [
 
 const EXTRA_25_RTX_TIERS = [
   {
-    min: 500e33, name: "Reality Crash", pot: 10, c1: "#00ffff", c2: "#ff00ff", c3: "#ff0055",
+    min: 500e63, name: "Reality Crash", pot: 10, c1: "#00ffff", c2: "#ff00ff", c3: "#ff0055",
     scene: "rtx_shader", rtxTheme: "reality", rtxVariant: 4, audioStyle: "orchestral", dur: 60000,
     trackLabel: "♪ Epic Orchestral · Kernel Panic Symphony (60s RTX)",
     acts: [
@@ -1486,7 +1727,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 50e33, name: "Hellgate", pot: 10, c1: "#ff1e00", c2: "#ffd700", c3: "#7f1d1d",
+    min: 250e63, name: "Hellgate", pot: 10, c1: "#ff1e00", c2: "#ffd700", c3: "#7f1d1d",
     scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 4, audioStyle: "orchestral", dur: 58000,
     trackLabel: "♪ Epic Orchestral · Gates of Perdition (58s RTX)",
     acts: [
@@ -1497,7 +1738,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 5e33, name: "Hollow God", pot: 10, c1: "#e2e8f0", c2: "#7c3aed", c3: "#0f172a",
+    min: 100e63, name: "Hollow God", pot: 10, c1: "#e2e8f0", c2: "#7c3aed", c3: "#0f172a",
     scene: "rtx_shader", rtxTheme: "void", rtxVariant: 4, audioStyle: "orchestral", dur: 55000,
     trackLabel: "♪ Epic Orchestral · Requiem of Nothingness (55s RTX)",
     acts: [
@@ -1508,7 +1749,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 250e30, name: "Error 404", pot: 9, c1: "#ff0055", c2: "#00ff88", c3: "#ffffff",
+    min: 50e63, name: "Error 404", pot: 9, c1: "#ff0055", c2: "#00ff88", c3: "#ffffff",
     scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 4, audioStyle: "lofi", dur: 52000,
     trackLabel: "♪ Midnight Lofi · 404 Not Found Tape (52s RTX)",
     acts: [
@@ -1519,7 +1760,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 50e30, name: "Crimson Chaos", pot: 9, c1: "#ff0033", c2: "#ff8800", c3: "#ffffff",
+    min: 10e63, name: "Crimson Chaos", pot: 9, c1: "#ff0033", c2: "#ff8800", c3: "#ffffff",
     scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 3, audioStyle: "orchestral", dur: 54000,
     trackLabel: "♪ Epic Orchestral · Wrath of the Red Star (54s RTX)",
     acts: [
@@ -1530,7 +1771,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 1e30, name: "Eclipse Zero", pot: 9, c1: "#f59e0b", c2: "#6d28d9", c3: "#fef08a",
+    min: 1e63, name: "Eclipse Zero", pot: 9, c1: "#f59e0b", c2: "#6d28d9", c3: "#fef08a",
     scene: "rtx_shader", rtxTheme: "void", rtxVariant: 3, audioStyle: "orchestral", dur: 52000,
     trackLabel: "♪ Epic Orchestral · Corona of the Black Sun (52s RTX)",
     acts: [
@@ -1541,7 +1782,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 100e27, name: "Quantum Glitch", pot: 9, c1: "#a855f7", c2: "#00ffcc", c3: "#f43f5e",
+    min: 25e60, name: "Quantum Glitch", pot: 9, c1: "#a855f7", c2: "#00ffcc", c3: "#f43f5e",
     scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 3, audioStyle: "lofi", dur: 50000,
     trackLabel: "♪ Dreamy Lofi · Superposition Beats (50s RTX)",
     acts: [
@@ -1552,7 +1793,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 10e27, name: "Purgatory", pot: 9, c1: "#ea580c", c2: "#fde047", c3: "#7c2d12",
+    min: 1e60, name: "Purgatory", pot: 9, c1: "#ea580c", c2: "#fde047", c3: "#7c2d12",
     scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 2, audioStyle: "orchestral", dur: 50000,
     trackLabel: "♪ Epic Orchestral · Bells of Purgatory (50s RTX)",
     acts: [
@@ -1563,7 +1804,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 50e24, name: "Neon Drift", pot: 8, c1: "#f472b6", c2: "#38bdf8", c3: "#facc15",
+    min: 25e57, name: "Neon Drift", pot: 8, c1: "#f472b6", c2: "#38bdf8", c3: "#facc15",
     scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 2, audioStyle: "lofi", dur: 45000,
     trackLabel: "♪ Synth Lofi · Rainy Cyber Highway (45s RTX)",
     acts: [
@@ -1574,7 +1815,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 1e24, name: "Abyssal Void", pot: 8, c1: "#312e81", c2: "#a855f7", c3: "#38bdf8",
+    min: 1e57, name: "Abyssal Void", pot: 8, c1: "#312e81", c2: "#a855f7", c3: "#38bdf8",
     scene: "rtx_shader", rtxTheme: "void", rtxVariant: 2, audioStyle: "orchestral", dur: 48000,
     trackLabel: "♪ Epic Orchestral · Chasm of the Ancients (48s RTX)",
     acts: [
@@ -1585,7 +1826,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 100e21, name: "Ashen Seraph", pot: 8, c1: "#fb7185", c2: "#fef08a", c3: "#9f1239",
+    min: 25e54, name: "Ashen Seraph", pot: 8, c1: "#fb7185", c2: "#fef08a", c3: "#9f1239",
     scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 1, audioStyle: "orchestral", dur: 48000,
     trackLabel: "♪ Epic Orchestral · Fallen Choir Elegy (48s RTX)",
     acts: [
@@ -1596,7 +1837,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 10e21, name: "Data Breach", pot: 8, c1: "#f43f5e", c2: "#22d3ee", c3: "#ffffff",
+    min: 1e54, name: "Data Breach", pot: 8, c1: "#f43f5e", c2: "#22d3ee", c3: "#ffffff",
     scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 1, audioStyle: "lofi", dur: 46000,
     trackLabel: "♪ Chill Lofi · Encrypted Rain (46s RTX)",
     acts: [
@@ -1607,7 +1848,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 100e18, name: "Dark Matter", pot: 7, c1: "#4f46e5", c2: "#ec4899", c3: "#818cf8",
+    min: 25e51, name: "Dark Matter", pot: 7, c1: "#4f46e5", c2: "#ec4899", c3: "#818cf8",
     scene: "rtx_shader", rtxTheme: "void", rtxVariant: 1, audioStyle: "lofi", dur: 44000,
     trackLabel: "♪ Space Lofi · Invisible Gravity (44s RTX)",
     acts: [
@@ -1618,7 +1859,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 10e18, name: "Tartarus", pot: 7, c1: "#991b1b", c2: "#fb923c", c3: "#fef08a",
+    min: 1e51, name: "Tartarus", pot: 7, c1: "#991b1b", c2: "#fb923c", c3: "#fef08a",
     scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 0, audioStyle: "orchestral", dur: 45000,
     trackLabel: "♪ Epic Orchestral · Chains of Tartarus (45s RTX)",
     acts: [
@@ -1629,7 +1870,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 100e15, name: "Cyber Phantom", pot: 7, c1: "#06b6d4", c2: "#f43f5e", c3: "#a855f7",
+    min: 25e48, name: "Cyber Phantom", pot: 7, c1: "#06b6d4", c2: "#f43f5e", c3: "#a855f7",
     scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 0, audioStyle: "lofi", dur: 42000,
     trackLabel: "♪ Cyber Lofi · Ghost in the Neon (42s RTX)",
     acts: [
@@ -1640,7 +1881,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 10e15, name: "Obsidian Rift", pot: 6, c1: "#6366f1", c2: "#c084fc", c3: "#e0e7ff",
+    min: 1e48, name: "Obsidian Rift", pot: 6, c1: "#6366f1", c2: "#c084fc", c3: "#e0e7ff",
     scene: "rtx_shader", rtxTheme: "void", rtxVariant: 0, audioStyle: "orchestral", dur: 44000,
     trackLabel: "♪ Epic Orchestral · Shattered Glass Void (44s RTX)",
     acts: [
@@ -1651,7 +1892,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 100e12, name: "Matrix Zero", pot: 6, c1: "#10b981", c2: "#06b6d4", c3: "#bbf7d0",
+    min: 25e45, name: "Matrix Zero", pot: 6, c1: "#10b981", c2: "#06b6d4", c3: "#bbf7d0",
     scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 2, audioStyle: "lofi", dur: 40000,
     trackLabel: "♪ Retro Lofi · Emerald Code Rain (40s RTX)",
     acts: [
@@ -1662,7 +1903,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 10e12, name: "Inferno Lord", pot: 6, c1: "#ef4444", c2: "#facc15", c3: "#ff5500",
+    min: 1e45, name: "Inferno Lord", pot: 6, c1: "#ef4444", c2: "#facc15", c3: "#ff5500",
     scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 2, audioStyle: "orchestral", dur: 42000,
     trackLabel: "♪ Epic Orchestral · Crown of Cinders (42s RTX)",
     acts: [
@@ -1673,7 +1914,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 250e9, name: "Null Space", pot: 6, c1: "#a78bfa", c2: "#38bdf8", c3: "#ffffff",
+    min: 25e42, name: "Null Space", pot: 6, c1: "#a78bfa", c2: "#38bdf8", c3: "#ffffff",
     scene: "rtx_shader", rtxTheme: "void", rtxVariant: 1, audioStyle: "lofi", dur: 38000,
     trackLabel: "♪ Ambient Lofi · Zero-G Drift (38s RTX)",
     acts: [
@@ -1684,7 +1925,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 50e9, name: "Brimstone", pot: 5, c1: "#f97316", c2: "#b91c1c", c3: "#fde047",
+    min: 1e42, name: "Brimstone", pot: 5, c1: "#f97316", c2: "#b91c1c", c3: "#fde047",
     scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 1, audioStyle: "orchestral", dur: 40000,
     trackLabel: "♪ Epic Orchestral · Sulfur & Thunder (40s RTX)",
     acts: [
@@ -1695,7 +1936,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 5e9, name: "Corrupted", pot: 5, c1: "#22c55e", c2: "#ef4444", c3: "#ffffff",
+    min: 25e39, name: "Corrupted", pot: 5, c1: "#22c55e", c2: "#ef4444", c3: "#ffffff",
     scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 1, audioStyle: "lofi", dur: 36000,
     trackLabel: "♪ Glitch Lofi · Broken Cassette (36s RTX)",
     acts: [
@@ -1706,7 +1947,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 250e6, name: "Blood Moon", pot: 5, c1: "#dc2626", c2: "#7f1d1d", c3: "#fecaca",
+    min: 1e39, name: "Blood Moon", pot: 5, c1: "#dc2626", c2: "#7f1d1d", c3: "#fecaca",
     scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 3, audioStyle: "orchestral", dur: 38000,
     trackLabel: "♪ Epic Orchestral · Crimson Nocturne (38s RTX)",
     acts: [
@@ -1717,7 +1958,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 35e6, name: "Hollow Void", pot: 5, c1: "#7c3aed", c2: "#1e1b4b", c3: "#ddd6fe",
+    min: 25e36, name: "Hollow Void", pot: 5, c1: "#7c3aed", c2: "#1e1b4b", c3: "#ddd6fe",
     scene: "rtx_shader", rtxTheme: "void", rtxVariant: 0, audioStyle: "lofi", dur: 36000,
     trackLabel: "♪ Melancholic Lofi · Hollow Echoes (36s RTX)",
     acts: [
@@ -1728,7 +1969,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 3e6, name: "Static", pot: 5, c1: "#00f5d4", c2: "#ff006e", c3: "#ffffff",
+    min: 1e36, name: "Static", pot: 5, c1: "#00f5d4", c2: "#ff006e", c3: "#ffffff",
     scene: "rtx_shader", rtxTheme: "glitch", rtxVariant: 0, audioStyle: "lofi", dur: 34000,
     trackLabel: "♪ Late-Night Lofi · CRT Snowfall (34s RTX)",
     acts: [
@@ -1739,7 +1980,7 @@ const EXTRA_25_RTX_TIERS = [
     ]
   },
   {
-    min: 500e3, name: "Hellfire", pot: 5, c1: "#ff3b00", c2: "#ffaa00", c3: "#fff3b0",
+    min: 250e33, name: "Hellfire", pot: 5, c1: "#ff3b00", c2: "#ffaa00", c3: "#fff3b0",
     scene: "rtx_shader", rtxTheme: "hell", rtxVariant: 0, audioStyle: "orchestral", dur: 32000,
     trackLabel: "♪ Epic Orchestral · Ember Awakening (32s RTX)",
     acts: [
@@ -1751,7 +1992,35 @@ const EXTRA_25_RTX_TIERS = [
   }
 ];
 
-RARITY_TIERS.push(...EXTRA_25_RTX_TIERS);
+const EXTRA_25_SMALL_TIERS = [
+  { min: 10,     name: "Natural",   pot: 0, c1: "#cbd5e1", c2: "#94a3b8", c3: "#f1f5f9", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 50,     name: "Polished",  pot: 0, c1: "#a3e635", c2: "#65a30d", c3: "#d9f99d", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 120,    name: "Glimmer",   pot: 0, c1: "#86efac", c2: "#22c55e", c3: "#dcfce7", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 500,    name: "Spark",     pot: 2, c1: "#34d399", c2: "#059669", c3: "#a7f3d0", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 1750,   name: "Crystal",   pot: 2, c1: "#7dd3fc", c2: "#0284c7", c3: "#e0f2fe", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 3750,   name: "Cobalt",    pot: 3, c1: "#60a5fa", c2: "#2563eb", c3: "#dbeafe", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 7500,   name: "Violet",    pot: 3, c1: "#a78bfa", c2: "#7c3aed", c3: "#ede9fe", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 17500,  name: "Gilded",    pot: 4, c1: "#fde047", c2: "#ca8a04", c3: "#fef9c3", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 50000,  name: "Scarlet",   pot: 4, c1: "#f87171", c2: "#dc2626", c3: "#fee2e2", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 175000, name: "Prismatic", pot: 5, c1: "#f0abfc", c2: "#c026d3", c3: "#fae8ff", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 500000, name: "Radiant",   pot: 5, c1: "#bae6fd", c2: "#38bdf8", c3: "#f0f9ff", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 2.5e6,  name: "Solaris",   pot: 5, c1: "#fcd34d", c2: "#d97706", c3: "#fef3c7", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 5e6,    name: "Aurelia",   pot: 5, c1: "#fbbf24", c2: "#b45309", c3: "#fef08a", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 25e6,   name: "Nebula",    pot: 5, c1: "#818cf8", c2: "#4f46e5", c3: "#e0e7ff", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 75e6,   name: "Stardust",  pot: 5, c1: "#c4b5fd", c2: "#7c3aed", c3: "#f5f3ff", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 200e6,  name: "Comet",     pot: 5, c1: "#67e8f9", c2: "#0891b2", c3: "#cffafe", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 500e6,  name: "Nova",      pot: 5, c1: "#f472b6", c2: "#db2777", c3: "#fce7f3", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 2.5e9,  name: "Quasar",    pot: 5, c1: "#38bdf8", c2: "#0369a1", c3: "#e0f2fe", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 10e9,   name: "Pulsar",    pot: 5, c1: "#a855f7", c2: "#6b21a8", c3: "#f3e8ff", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 25e9,   name: "Supernova", pot: 5, c1: "#fb923c", c2: "#c2410c", c3: "#ffedd5", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 50e9,   name: "Hypernova", pot: 5, c1: "#f43f5e", c2: "#be123c", c3: "#ffe4e6", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 100e9,  name: "Zenith",    pot: 5, c1: "#fef08a", c2: "#ca8a04", c3: "#fefce8", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 200e9,  name: "Apex",      pot: 5, c1: "#2dd4bf", c2: "#0f766e", c3: "#ccfbf1", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 350e9,  name: "Paragon",   pot: 5, c1: "#e879f9", c2: "#a21caf", c3: "#fae8ff", scene: "none", dur: 0, trackLabel: "", acts: [] },
+  { min: 500e9,  name: "Vanguard",  pot: 5, c1: "#60a5fa", c2: "#1d4ed8", c3: "#dbeafe", scene: "none", dur: 0, trackLabel: "", acts: [] },
+];
+
+RARITY_TIERS.push(...EXTRA_25_RTX_TIERS, ...EXTRA_25_SMALL_TIERS);
 RARITY_TIERS.sort((a, b) => b.min - a.min);
 
 const POTION_THEMES = {
@@ -1763,7 +2032,9 @@ const POTION_THEMES = {
   7:  { label: "Sovereign Elixir",     c1: "#f43f5e", c2: "#facc15", glow: "rgba(244,63,94,.65)" },
   8:  { label: "Eternity Draught",     c1: "#67e8f9", c2: "#e879f9", glow: "rgba(103,232,249,.65)" },
   9:  { label: "Singularity Core",     c1: "#a855f7", c2: "#38bdf8", glow: "rgba(168,85,247,.7)" },
-  10: { label: "Omega Essence",        c1: "#ff0055", c2: "#00ffcc", glow: "rgba(255,0,85,.75)" },
+  10:   { label: "Omega Essence",        c1: "#ff0055", c2: "#00ffcc", glow: "rgba(255,0,85,.75)" },
+  100:  { label: "Heavenly Potion I",    c1: "#fef08a", c2: "#38bdf8", glow: "rgba(254,240,138,.8)" },
+  1000: { label: "Heavenly Potion II",   c1: "#ffffff", c2: "#f472b6", glow: "rgba(244,114,182,.85)" },
 };
 
 const TENTH_PULL_TIERS = [
@@ -1803,6 +2074,15 @@ function defaultState(){
     sfx_enabled: true,
     pull_animations: true,
     fast_mode: false,
+    auto_roll: false,
+    coins: 0,
+    theme: "neon",
+    owned_gear: [],
+    equipped_gear: null,
+    equipped_aura: null,
+    discovered: {},
+    claimed_quests: {},
+    potions_used: 0,
     potions: {},
     active_luck: 1,
     luck_pulls_left: 0,
@@ -1820,6 +2100,9 @@ function loadState(){
     const parsed = Object.assign(defaultState(), JSON.parse(raw));
     if(!parsed.potions || typeof parsed.potions !== "object") parsed.potions = {};
     if(!parsed.unlocked_cutscenes || typeof parsed.unlocked_cutscenes !== "object") parsed.unlocked_cutscenes = {};
+    if(!parsed.discovered || typeof parsed.discovered !== "object") parsed.discovered = {};
+    if(!parsed.claimed_quests || typeof parsed.claimed_quests !== "object") parsed.claimed_quests = {};
+    if(!Array.isArray(parsed.owned_gear)) parsed.owned_gear = [];
     return parsed;
   }catch(_){
     return defaultState();
@@ -2511,6 +2794,26 @@ function playRarityAudio(info, durationMs){
       return;
     }
 
+    // LIGHTWEIGHT GAP-FILLER RARITIES (scene === "none", crisp subtle acoustic chime)
+    if(info.scene === "none"){
+      if(info.min >= 1e9){
+        [67, 71, 74, 79].forEach((m, i) => instCrystalBell(ctx, mtof(m), now + i * 0.055, 0.85, 0.075));
+      }else if(info.min >= 1e6){
+        [64, 67, 71, 76].forEach((m, i) => instHarp(ctx, mtof(m), now + i * 0.05, 0.75, 0.085));
+      }else if(info.min >= 1000){
+        [62, 66, 69].forEach((m, i) => instRhodes(ctx, mtof(m), now + i * 0.05, 0.65, 0.085));
+      }else if(info.min >= 250){
+        instMarimba(ctx, mtof(64), now, 0.34, 0.13);
+        instMarimba(ctx, mtof(71), now + 0.065, 0.45, 0.14);
+      }else if(info.min >= 10){
+        instMarimba(ctx, mtof(60), now, 0.22, 0.10);
+        instMarimba(ctx, mtof(64), now + 0.055, 0.26, 0.10);
+      }else{
+        instMarimba(ctx, mtof(57), now, 0.14, 0.085);
+      }
+      return;
+    }
+
     // 1. UNDER 1 MILLION: CUSTOM UNIQUE INSTRUMENTS FOR EVERY SINGLE RARITY
     if(info.min < 1e6){
       switch(info.scene){
@@ -2759,7 +3062,7 @@ function cryptoRandUniform(){
 
 function rollSingle(){
   const u = cryptoRandUniform();
-  const val = Math.floor(1 / Math.max(u, 1e-36));
+  const val = Math.floor(1 / Math.max(u, 1e-66));
   return Math.min(MAX_ROLL_CAP, Math.max(1, val));
 }
 
@@ -2789,7 +3092,7 @@ function rollWithLuck(luckMult){
   }
   const u = Math.max(cryptoRandUniform(), 1e-16);
   const oneMinusU_pow = -Math.expm1(Math.log(u) / L);
-  const val = Math.floor(1 / Math.max(oneMinusU_pow, 1e-36));
+  const val = Math.floor(1 / Math.max(oneMinusU_pow, 1e-66));
   return Math.min(MAX_ROLL_CAP, Math.max(1, val));
 }
 
@@ -2809,6 +3112,16 @@ function addPotionToBag(mult){
 
 /* Large Number Formatter up to 777 Decillion */
 const SUFFIXES = [
+  [1e63, "Vigintillion"],
+  [1e60, "Novemdecillion"],
+  [1e57, "Octodecillion"],
+  [1e54, "Septendecillion"],
+  [1e51, "Sexdecillion"],
+  [1e48, "Quindecillion"],
+  [1e45, "Quattuordecillion"],
+  [1e42, "Tredecillion"],
+  [1e39, "Duodecillion"],
+  [1e36, "Undecillion"],
   [1e33, "Decillion"],
   [1e30, "Nonillion"],
   [1e27, "Octillion"],
@@ -2859,11 +3172,354 @@ function tierClass(name){
   return "t-" + name.replace(/\s+/g, "");
 }
 
+/* =========================================================
+   SOL'S RNG FEATURES: POTION SHOP, GEAR, BIOMES, AURAS,
+   AUTO-ROLL, QUESTS & LIVE STAGE AURA PARTICLE ENGINE
+   ========================================================= */
+const POTION_SHOP_ITEMS = [
+  { id: "p2",    mult: 2,    name: "2x Emerald Potion",   desc: "+2x Luck multiplier (stackable)",          cost: 120 },
+  { id: "p3",    mult: 3,    name: "3x Sapphire Potion",  desc: "+3x Luck multiplier (stackable)",          cost: 300 },
+  { id: "p5",    mult: 5,    name: "5x Crimson Potion",   desc: "+5x Luck multiplier (stackable)",          cost: 750 },
+  { id: "p10",   mult: 10,   name: "10x Omega Essence",   desc: "+10x Luck multiplier (stackable)",         cost: 2200 },
+  { id: "p100",  mult: 100,  name: "Heavenly Potion I",   desc: "Massive 100x Luck boost (Sol's RNG icon)", cost: 12000 },
+  { id: "p1000", mult: 1000, name: "Heavenly Potion II",  desc: "Mythical 1,000x Luck boost for 10 pulls",  cost: 75000 },
+];
+
+const GEAR_DEVICES = [
+  { id: "luck_glove",   name: "Luck Glove",           luck: 1.5, speed: 0.08, tenthBonus: 1, cost: 250,   desc: "+1.5x passive luck · +8% faster reel" },
+  { id: "solar_dev",    name: "Solar Device",         luck: 3,   speed: 0.16, tenthBonus: 1, cost: 1400,  desc: "+3x passive luck · +16% faster reel" },
+  { id: "exo_gauntlet", name: "Exo Gauntlet",         luck: 8,   speed: 0.25, tenthBonus: 1, cost: 6500,  desc: "+8x passive luck · +25% faster reel" },
+  { id: "grav_dev",     name: "Gravitational Device", luck: 12,  speed: 0.28, tenthBonus: 6, cost: 24000, desc: "+12x luck · 6x bonus on every 10th pull" },
+  { id: "starshaper",   name: "Starshaper",           luck: 25,  speed: 0.36, tenthBonus: 4, cost: 90000, desc: "+25x passive luck · +36% reel speed" },
+];
+
+const BIOME_THEMES = [
+  { id: "neon",       name: "Mekmek Neon",  sub: "Classic purple & emerald",   grad: "linear-gradient(90deg,#9333ea,#10b981)" },
+  { id: "starfall",   name: "Starfall",     sub: "Deep cosmic indigo & cyan",  grad: "linear-gradient(90deg,#38bdf8,#6366f1)" },
+  { id: "hell",       name: "Hell Biome",   sub: "Molten crimson & embers",    grad: "linear-gradient(90deg,#ef4444,#f59e0b)" },
+  { id: "corruption", name: "Corruption",   sub: "Toxic violet & magenta",     grad: "linear-gradient(90deg,#d946ef,#7e22ce)" },
+  { id: "glitched",   name: "Glitched",     sub: "Cyber cyan & neon pink",     grad: "linear-gradient(90deg,#00f5d4,#ff006e)" },
+  { id: "void",       name: "Null Void",    sub: "Obsidian eclipse stillness", grad: "linear-gradient(90deg,#94a3b8,#312e81)" },
+];
+
+const MILESTONE_QUESTS = [
+  { id: "q_roll25",  title: "Warming Up",        desc: "Complete 25 total pulls",      check: () => state.total_pulls >= 25,                    rewardCoins: 400,   rewardPot: 2 },
+  { id: "q_roll100", title: "Case Addict",       desc: "Complete 100 total pulls",     check: () => state.total_pulls >= 100,                   rewardCoins: 1800,  rewardPot: 3 },
+  { id: "q_rare",    title: "First Glimmer",     desc: "Pull a Rare (1 in 1,000+)",    check: () => state.highest_roll >= 1000,                 rewardCoins: 900,   rewardPot: 3 },
+  { id: "q_leg",     title: "Golden Touch",      desc: "Pull Legendary (1 in 10,000+)",check: () => state.highest_roll >= 10000,                rewardCoins: 3500,  rewardPot: 5 },
+  { id: "q_pot",     title: "Alchemist",         desc: "Drink a stacked potion brew",  check: () => (state.potions_used || 0) >= 1,             rewardCoins: 1200,  rewardPot: 4 },
+  { id: "q_col10",   title: "Collector I",       desc: "Discover 10 unique rarities",  check: () => Object.keys(state.discovered).length >= 10, rewardCoins: 5000,  rewardPot: 10 },
+  { id: "q_col20",   title: "Collector II",      desc: "Discover 20 unique rarities",  check: () => Object.keys(state.discovered).length >= 20, rewardCoins: 25000, rewardPot: 100 },
+];
+
+let currentMenuTab = "shop";
+let autoRollTimer = null;
+let stageFxParticles = [];
+let stageFxBursts = [];
+let stageFxColor = "#a855f7";
+
+function getEquippedGear(){
+  return GEAR_DEVICES.find(g => g.id === state.equipped_gear) || null;
+}
+
+function applyBiomeTheme(){
+  document.body.setAttribute("data-theme", state.theme || "neon");
+  const b = BIOME_THEMES.find(x => x.id === state.theme) || BIOME_THEMES[0];
+  const lbl = document.getElementById("biome-label");
+  if(lbl) lbl.textContent = "Biome: " + b.name;
+}
+
+function openMainMenu(tab = "shop"){
+  currentMenuTab = tab;
+  renderMainMenu();
+  document.getElementById("menu-modal").classList.add("open");
+  playTick(1120, 0.045);
+}
+
+function closeMainMenu(){
+  document.getElementById("menu-modal").classList.remove("open");
+}
+
+function switchMenuTab(tab){
+  currentMenuTab = tab;
+  playTick(1040, 0.035);
+  renderMainMenu();
+}
+
+function renderMainMenu(){
+  document.querySelectorAll(".menu-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === currentMenuTab);
+  });
+  const discCount = Object.keys(state.discovered || {}).length;
+  document.getElementById("menu-coins-sub").textContent = `Coins: ${fmt(state.coins)} C · Index: ${discCount}/${RARITY_TIERS.length}`;
+  const gear = getEquippedGear();
+  document.getElementById("menu-passive-lbl").textContent = gear
+    ? `Equipped: ${gear.name} (${gear.luck}x)`
+    : "Passive: 1x Luck";
+
+  const body = document.getElementById("menu-body");
+  body.innerHTML = "";
+
+  if(currentMenuTab === "shop"){
+    POTION_SHOP_ITEMS.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "shop-card";
+      const left = document.createElement("div");
+      left.className = "pot-left";
+      left.innerHTML = buildPotionSVG(item.mult);
+      const meta = document.createElement("div");
+      meta.className = "shop-meta";
+      meta.innerHTML = `<div class="shop-title">${item.name}</div><div class="shop-desc">${item.desc}</div>`;
+      left.appendChild(meta);
+      const btn = document.createElement("button");
+      btn.className = "btn-buy";
+      btn.textContent = `${fmt(item.cost)} C`;
+      btn.disabled = state.coins < item.cost;
+      btn.onclick = () => buyPotionFromShop(item.id);
+      card.appendChild(left);
+      card.appendChild(btn);
+      body.appendChild(card);
+    });
+  }else if(currentMenuTab === "gear"){
+    GEAR_DEVICES.forEach(dev => {
+      const owned = state.owned_gear.includes(dev.id);
+      const eq = state.equipped_gear === dev.id;
+      const card = document.createElement("div");
+      card.className = "shop-card" + (eq ? " equipped" : "");
+      card.innerHTML = `<div class="shop-meta"><div class="shop-title">${dev.name}</div><div class="shop-desc">${dev.desc}</div></div>`;
+      const btn = document.createElement("button");
+      btn.className = "btn-buy" + (owned ? " owned" : "");
+      if(eq){ btn.textContent = "EQUIPPED"; btn.disabled = true; }
+      else if(owned){ btn.textContent = "EQUIP"; btn.onclick = () => equipGear(dev.id); }
+      else{ btn.textContent = `${fmt(dev.cost)} C`; btn.disabled = state.coins < dev.cost; btn.onclick = () => buyGear(dev.id); }
+      card.appendChild(btn);
+      body.appendChild(card);
+    });
+  }else if(currentMenuTab === "themes"){
+    const grid = document.createElement("div");
+    grid.className = "theme-grid";
+    BIOME_THEMES.forEach(th => {
+      const card = document.createElement("button");
+      card.className = "theme-card" + (state.theme === th.id ? " active" : "");
+      card.innerHTML = `<div class="theme-swatch" style="background:${th.grad}"></div><div class="theme-name">${th.name}</div><div class="theme-sub">${th.sub}</div>`;
+      card.onclick = () => selectBiomeTheme(th.id);
+      grid.appendChild(card);
+    });
+    body.appendChild(grid);
+  }else if(currentMenuTab === "auras"){
+    const unlockedNames = Object.keys(state.discovered || {});
+    if(unlockedNames.length === 0){
+      body.innerHTML = `<div class="potion-empty">Roll to discover rarities and equip their glowing aura on your main stage!</div>`;
+    }else{
+      const matching = RARITY_TIERS.filter(t => state.discovered[t.name]);
+      matching.forEach(t => {
+        const eq = state.equipped_aura === t.name;
+        const card = document.createElement("div");
+        card.className = "shop-card" + (eq ? " equipped" : "");
+        card.style.borderLeft = `3px solid ${t.c1}`;
+        card.innerHTML = `<div class="shop-meta"><div class="shop-title ${tierClass(t.name)}">${t.name}</div><div class="shop-desc">1 in ${fmt(t.min)}+ · Discovered</div></div>`;
+        const btn = document.createElement("button");
+        btn.className = "btn-buy" + (eq ? " owned" : "");
+        btn.textContent = eq ? "UNEQUIP" : "EQUIP";
+        btn.onclick = () => equipAura(eq ? null : t.name);
+        card.appendChild(btn);
+        body.appendChild(card);
+      });
+    }
+  }else if(currentMenuTab === "quests"){
+    MILESTONE_QUESTS.forEach(q => {
+      const claimed = !!state.claimed_quests[q.id];
+      const ready = !claimed && q.check();
+      const card = document.createElement("div");
+      card.className = "shop-card" + (ready ? " equipped" : "");
+      card.innerHTML = `<div class="shop-meta"><div class="shop-title">${q.title}</div><div class="shop-desc">${q.desc} · Reward: ${fmt(q.rewardCoins)} C + ${q.rewardPot}x Pot</div></div>`;
+      const btn = document.createElement("button");
+      btn.className = "btn-buy" + (claimed || ready ? " owned" : "");
+      if(claimed){ btn.textContent = "CLAIMED"; btn.disabled = true; }
+      else if(ready){ btn.textContent = "CLAIM"; btn.onclick = () => claimQuest(q.id); }
+      else{ btn.textContent = "LOCKED"; btn.disabled = true; }
+      card.appendChild(btn);
+      body.appendChild(card);
+    });
+  }
+}
+
+function buyPotionFromShop(id){
+  const item = POTION_SHOP_ITEMS.find(x => x.id === id);
+  if(!item || state.coins < item.cost) return;
+  state.coins -= item.cost;
+  addPotionToBag(item.mult);
+  playTick(1400, 0.055);
+  saveState(); renderUI(); renderMainMenu();
+}
+
+function buyGear(id){
+  const dev = GEAR_DEVICES.find(g => g.id === id);
+  if(!dev || state.coins < dev.cost || state.owned_gear.includes(id)) return;
+  state.coins -= dev.cost;
+  state.owned_gear.push(id);
+  state.equipped_gear = id;
+  playRarityAudio(getRarityInfo(1000), 1000);
+  saveState(); renderUI(); renderMainMenu();
+}
+
+function equipGear(id){
+  if(!state.owned_gear.includes(id)) return;
+  state.equipped_gear = id;
+  playTick(1250, 0.045);
+  saveState(); renderUI(); renderMainMenu();
+}
+
+function selectBiomeTheme(id){
+  state.theme = id;
+  applyBiomeTheme();
+  playTick(1180, 0.045);
+  saveState(); renderMainMenu();
+}
+
+function equipAura(name){
+  state.equipped_aura = name;
+  if(name){
+    const info = RARITY_TIERS.find(t => t.name === name);
+    if(info) stageFxColor = info.c1;
+  }
+  playTick(1320, 0.05);
+  saveState(); renderUI(); renderMainMenu();
+}
+
+function claimQuest(id){
+  const q = MILESTONE_QUESTS.find(x => x.id === id);
+  if(!q || state.claimed_quests[id] || !q.check()) return;
+  state.claimed_quests[id] = true;
+  state.coins += q.rewardCoins;
+  addPotionToBag(q.rewardPot);
+  playRarityAudio(getRarityInfo(2500), 1200);
+  saveState(); renderUI(); renderMainMenu();
+}
+
+function toggleAutoRoll(){
+  state.auto_roll = !state.auto_roll;
+  playTick(state.auto_roll ? 1300 : 800, 0.045);
+  saveState(); renderUI();
+  if(state.auto_roll) scheduleAutoRoll(220);
+  else if(autoRollTimer){ clearTimeout(autoRollTimer); autoRollTimer = null; }
+}
+
+function scheduleAutoRoll(delay = 650){
+  if(autoRollTimer){ clearTimeout(autoRollTimer); autoRollTimer = null; }
+  if(!state.auto_roll) return;
+  autoRollTimer = setTimeout(() => {
+    autoRollTimer = null;
+    if(!state.auto_roll) return;
+    const csOpen = document.getElementById("cutscene").classList.contains("show");
+    if(csOpen || activeSpinFinish) return;
+    triggerRoll();
+  }, state.fast_mode ? 150 : delay);
+}
+
+/* Live Stage Aura & Impact Particle Loop */
+function triggerStageImpact(color, power = 1){
+  stageFxColor = color;
+  stageFxBursts.push({ r: 12, maxR: 185 * power, color, alpha: 0.9 });
+  for(let i = 0; i < Math.floor(24 * power); i++){
+    const a = Math.random() * Math.PI * 2;
+    const sp = 1.6 + Math.random() * 4.5 * power;
+    stageFxParticles.push({ x: 0, y: 0, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 1.5 + Math.random() * 2.5, life: 1, color });
+  }
+}
+
+function startStageFxLoop(){
+  const canvas = document.getElementById("stage-fx");
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const ambient = Array.from({ length: 26 }, () => ({
+    x: Math.random(), y: Math.random(), vy: 0.0012 + Math.random() * 0.0022,
+    r: 1 + Math.random() * 2, phase: Math.random() * 6.28
+  }));
+
+  function loop(now){
+    const w = canvas.clientWidth || 365;
+    const h = canvas.clientHeight || 480;
+    if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+
+    // Soft radial aura glow behind center pull
+    const g = ctx.createRadialGradient(w / 2, h * 0.56, 8, w / 2, h * 0.56, w * 0.58);
+    g.addColorStop(0, stageFxColor);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 0.14 + Math.sin(now * 0.0025) * 0.04;
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    // Floating aura motes
+    ambient.forEach(m => {
+      m.y -= m.vy;
+      if(m.y < -0.05) m.y = 1.05;
+      ctx.globalAlpha = 0.25 + 0.22 * Math.sin(now * 0.003 + m.phase);
+      ctx.fillStyle = stageFxColor;
+      ctx.beginPath();
+      ctx.arc(m.x * w + Math.sin(now * 0.0015 + m.phase) * 8, m.y * h, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Impact shockwave rings
+    for(let i = stageFxBursts.length - 1; i >= 0; i--){
+      const b = stageFxBursts[i];
+      b.r += 7.5;
+      b.alpha = Math.max(0, 1 - b.r / b.maxR);
+      if(b.alpha <= 0){ stageFxBursts.splice(i, 1); continue; }
+      ctx.globalAlpha = b.alpha * 0.7;
+      ctx.strokeStyle = b.color;
+      ctx.lineWidth = 3 * b.alpha;
+      ctx.beginPath();
+      ctx.arc(w / 2, h * 0.56, b.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Impact burst sparks
+    for(let i = stageFxParticles.length - 1; i >= 0; i--){
+      const p = stageFxParticles[i];
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.life -= 0.024;
+      if(p.life <= 0){ stageFxParticles.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(w / 2 + p.x, h * 0.56 + p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
 function renderUI(){
   document.getElementById("s-best").textContent = state.highest_roll ? ("1 in " + fmt(state.highest_roll)) : "-";
+  const eqGear = getEquippedGear();
+  const basePass = eqGear ? eqGear.luck : 1;
+  const effLuck = (state.luck_pulls_left > 0 ? state.active_luck : 1) * basePass;
   document.getElementById("s-luck").textContent = state.luck_pulls_left > 0
-    ? `${fmtLuck(state.active_luck)}x (${state.luck_pulls_left})`
-    : "1x";
+    ? `${fmtLuck(effLuck)}x (${state.luck_pulls_left})`
+    : `${fmtLuck(effLuck)}x`;
+  document.getElementById("coin-badge").textContent = `${fmt(state.coins)} C`;
+  const autoBtn = document.getElementById("btn-auto");
+  if(autoBtn){
+    autoBtn.classList.toggle("active", !!state.auto_roll);
+    document.getElementById("auto-sub").textContent = state.auto_roll ? "ON" : "OFF";
+  }
+  const auraLbl = document.getElementById("equipped-aura-lbl");
+  if(auraLbl){
+    if(state.equipped_aura){
+      auraLbl.className = "equipped-aura-name " + tierClass(state.equipped_aura);
+      auraLbl.textContent = "✦ " + state.equipped_aura;
+    }else{
+      auraLbl.className = "equipped-aura-name t-Common";
+      auraLbl.textContent = "No Aura";
+    }
+  }
+  applyBiomeTheme();
   document.getElementById("s-pulls").textContent = fmt(state.total_pulls);
 
   const rem = 10 - (state.total_pulls % 10);
@@ -3101,6 +3757,7 @@ function drinkSelectedPotions(){
 
   state.active_luck = product;
   state.luck_pulls_left = POTION_PULLS;
+  state.potions_used = (state.potions_used || 0) + 1;
   selectedPotions = {};
 
   playRarityAudio(getRarityInfo(1000), 1400);
@@ -3126,7 +3783,7 @@ function renderVaultList(){
   prevBtn.classList.toggle("active-pill", vaultShowAll);
   prevBtn.textContent = vaultShowAll ? "UNLOCKED" : "ALL";
 
-  const cutsceneTiers = RARITY_TIERS.filter(t => t.min >= 1000);
+  const cutsceneTiers = RARITY_TIERS.filter(t => t.scene !== "none");
   let shownCount = 0;
 
   for(const tier of cutsceneTiers){
@@ -4292,6 +4949,7 @@ function dismissCutscene(){
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
   stopCurrentAudio();
+  if(state.auto_roll) scheduleAutoRoll(600);
 }
 
 function triggerCinemaFlash(cs, shakePower = 0.8, shockColor = "#ffffff"){
@@ -4491,7 +5149,10 @@ function showResult(entry, playAudio = true){
   if(entry.tier === "Uncommon"){
     triggerUncommonEdgeGlow();
   }
-  if(playAudio && entry.n < 1000){
+  if(playAudio){
+    triggerStageImpact(info.c1, entry.n >= 1000 ? 1.35 : 0.75);
+  }
+  if(playAudio && (entry.n < 1000 || info.scene === "none")){
     playRarityAudio(info, 500);
   }
 }
@@ -4525,31 +5186,66 @@ function buildCaseTrack(winEntry){
   }
 }
 
+function playSuspenseClick(intensity = 0.5){
+  if(!state.sfx_enabled) return;
+  try{
+    const ctx = ensureAudio();
+    const now = ctx.currentTime;
+    // Sharp metallic detent click + rising tension ping
+    playTick(1350 + intensity * 1100, 0.075);
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(320 + intensity * 520, now);
+    o.frequency.exponentialRampToValueAtTime(140, now + 0.055);
+    g.gain.setValueAtTime(0.065 + intensity * 0.05, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+    o.connect(g); g.connect(masterBus);
+    o.start(now); o.stop(now + 0.065);
+  }catch(_){}
+}
+
 function runCaseAnimation(entry, onComplete){
   if(reelRaf){ cancelAnimationFrame(reelRaf); reelRaf = null; }
   buildCaseTrack(entry);
 
   const box = document.getElementById("case-box");
+  const marker = document.getElementById("case-marker");
   const track = document.getElementById("case-track");
   const rollBtn = document.getElementById("btn-roll");
+  const info = getRarityInfo(entry.n);
+  const isRarePull = entry.n >= 1000 || info.scene !== "none";
+  const eqGear = getEquippedGear();
+  const speedBonus = eqGear ? eqGear.speed : 0;
+
   rollBtn.classList.add("spinning");
+  track.classList.add("fast-blur");
+  box.classList.remove("rare-suspense");
+  marker.classList.remove("laser-hot");
+  box.style.setProperty("--susp-c", info.c1);
 
   const boxCenter = (box.clientWidth || 337) / 2;
   const tileCenter = 12 + WIN_INDEX * TILE_STEP + (TILE_W / 2);
-  const jitter = (Math.random() - 0.5) * 38;
+  const jitter = (Math.random() - 0.5) * 34;
   const targetX = boxCenter - tileCenter + jitter;
-  const startX = targetX + (34 * TILE_STEP);
+  // Spin 48 tiles at high speed for dramatic energy!
+  const startX = targetX + (48 * TILE_STEP);
 
   track.style.transform = `translate3d(${startX}px, 0, 0)`;
 
   const start = performance.now();
-  const duration = 2700;
+  const baseDur = isRarePull ? 2550 : 1950;
+  const duration = Math.max(1150, baseDur * (1 - speedBonus));
   let lastTileIndex = -1;
+  let suspenseTriggered = false;
 
   function finishSpin(){
     if(reelRaf){ cancelAnimationFrame(reelRaf); reelRaf = null; }
     activeSpinFinish = null;
     rollBtn.classList.remove("spinning");
+    track.classList.remove("fast-blur");
+    box.classList.remove("rare-suspense");
+    marker.classList.remove("laser-hot");
     track.style.transform = `translate3d(${targetX}px, 0, 0)`;
     const winTile = document.getElementById("winning-tile");
     if(winTile) winTile.classList.add("landed");
@@ -4560,14 +5256,31 @@ function runCaseAnimation(entry, onComplete){
 
   function step(now){
     const rawT = Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - rawT, 4.6);
+    // Punchy fast-launch quintic ease-out
+    const eased = 1 - Math.pow(1 - rawT, 5.2);
     const x = startX + (targetX - startX) * eased;
     track.style.transform = `translate3d(${x}px, 0, 0)`;
+
+    if(rawT > 0.38) track.classList.remove("fast-blur");
+
+    // Rare pull suspense glow & escalating clicking effect!
+    if(isRarePull && rawT > 0.56 && !suspenseTriggered){
+      suspenseTriggered = true;
+      box.classList.add("rare-suspense");
+      marker.classList.add("laser-hot");
+      if(state.sfx_enabled && audioCtx){
+        instSubBoom(audioCtx, audioCtx.currentTime, 65, 110, 0.9, 0.14);
+      }
+    }
 
     const currentTileIdx = Math.floor(Math.abs(x - startX) / TILE_STEP);
     if(currentTileIdx !== lastTileIndex){
       lastTileIndex = currentTileIdx;
-      playTick(880 + (rawT * 360), 0.042);
+      if(isRarePull && rawT > 0.56){
+        playSuspenseClick((rawT - 0.56) / 0.44);
+      }else{
+        playTick(920 + (rawT * 420), 0.042);
+      }
     }
 
     if(rawT < 1){
@@ -4581,10 +5294,13 @@ function runCaseAnimation(entry, onComplete){
 
 function computeRoll(){
   state.total_pulls += 1;
-  const tenthMult = (state.total_pulls % 10 === 0) ? rollTenthLuck() : 1;
+  const eqGear = getEquippedGear();
+  const gearLuck = eqGear ? eqGear.luck : 1;
+  const gearTenth = (eqGear && state.total_pulls % 10 === 0) ? eqGear.tenthBonus : 1;
+  const tenthMult = (state.total_pulls % 10 === 0) ? (rollTenthLuck() * gearTenth) : 1;
   const potionActive = state.luck_pulls_left > 0;
   const potionMult = potionActive ? state.active_luck : 1;
-  const totalMult = potionMult * tenthMult;
+  const totalMult = potionMult * tenthMult * gearLuck;
 
   const rolled = rollWithLuck(totalMult);
   if(potionActive){
@@ -4621,7 +5337,12 @@ function computeRoll(){
     pity_potion: pityPotion
   };
 
-  if(rolled >= 1000){
+  // Earn Mekmek Coins scaled by rarity + record in Collection Index
+  const coinGain = Math.max(10, Math.round(12 + Math.pow(Math.log10(Math.max(10, rolled)), 2.4) * 14) + (newBest ? 100 : 0));
+  state.coins = (state.coins || 0) + coinGain;
+  state.discovered[info.name] = true;
+
+  if(info.scene !== "none"){
     const existing = state.unlocked_cutscenes[info.name];
     if(!existing || rolled > existing.n){
       state.unlocked_cutscenes[info.name] = { n: rolled, tier: info.name, xy, z };
@@ -4654,13 +5375,23 @@ function triggerRoll(){
     if(winTile) winTile.classList.add("landed");
 
     showResult(entry, true);
-    if(entry.n >= 1000 && state.pull_animations) playRareCutscene(entry, false);
+    const info = getRarityInfo(entry.n);
+    if(info.scene !== "none" && state.pull_animations){
+      playRareCutscene(entry, false);
+    }else if(state.auto_roll){
+      scheduleAutoRoll(200);
+    }
     return;
   }
 
   runCaseAnimation(entry, () => {
     showResult(entry, true);
-    if(entry.n >= 1000) playRareCutscene(entry, false);
+    const info = getRarityInfo(entry.n);
+    if(info.scene !== "none"){
+      playRareCutscene(entry, false);
+    }else if(state.auto_roll){
+      scheduleAutoRoll(550);
+    }
   });
 }
 
@@ -4692,8 +5423,10 @@ function resetData(){
   if(edgeTimer){ clearTimeout(edgeTimer); edgeTimer = null; }
   document.getElementById("edge-flash").classList.remove("active");
   document.getElementById("stage").classList.remove("uncommon-glow");
+  if(autoRollTimer){ clearTimeout(autoRollTimer); autoRollTimer = null; }
   closePotionMenu();
   closeVaultMenu();
+  closeMainMenu();
 
   state = defaultState();
   selectedPotions = {};
@@ -4725,6 +5458,7 @@ window.addEventListener("resize", () => {
 
 /* Initial Boot */
 renderUI();
+startStageFxLoop();
 if(state.history.length > 0){
   const last = state.history[state.history.length - 1];
   buildCaseTrack(last);
